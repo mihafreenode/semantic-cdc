@@ -1,0 +1,8 @@
+{"op": "B", "final": 20, "xid": 1, "ordinal": 0}
+{"op": "R", "schema": "public", "table": "purchase_order", "identity": "d", "columns": [[1, "id", 23, 4294967295], [0, "partner_id", 23, 4294967295], [0, "name", 1043, 4294967295], [0, "state", 1043, 4294967295]], "xid": 1, "ordinal": 1}
+{"op": "U", "table": "purchase_order", "after": {"id": "1", "partner_id": "7", "name": "P00001", "state": "purchase"}, "xid": 1, "ordinal": 2}
+{"op": "R", "schema": "public", "table": "purchase_order_line", "identity": "d", "columns": [[1, "id", 23, 4294967295], [0, "product_id", 23, 4294967295], [0, "order_id", 23, 4294967295], [0, "product_qty", 1700, 4294967295]], "xid": 1, "ordinal": 3}
+{"op": "U", "table": "purchase_order_line", "after": {"id": "1", "product_id": "1", "order_id": "1", "product_qty": "12.00"}, "xid": 1, "ordinal": 4}
+{"op": "U", "table": "purchase_order_line", "after": {"id": "2", "product_id": "2", "order_id": "1", "product_qty": "12.00"}, "xid": 1, "ordinal": 5}
+{"op": "U", "table": "purchase_order_line", "after": {"id": "3", "product_id": "3", "order_id": "1", "product_qty": "48.00"}, "xid": 1, "ordinal": 6}
+{"op": "C", "flags": 0, "commit": 20, "end": 21, "xid": 1, "ordinal": 7}

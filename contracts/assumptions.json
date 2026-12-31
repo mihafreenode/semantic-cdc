@@ -1,0 +1,4 @@
+[
+  {"id":"R1","scope":"synthetic single-site receipt","claim":"Count executed details once and reconcile movement total and stock delta.","requires":["complete committed frame","one unit","known route","same product"],"counterexample":"Stock rises by nine while detail quantities total ten.","check":"examples/receipt.py","limit":"No proof of physical delivery or purchase authorization."},
+  {"id":"Q1","scope":"synthetic quote","claim":"An upward rounding revision changes a previously matched 32-cent line.","requires":["20 percent","net cents"],"counterexample":"A whole-euro quote fails to expose this change.","check":"verification/check.py","limit":"No inference about applicable tax law."}
+]

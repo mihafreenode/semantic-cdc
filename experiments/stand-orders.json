@@ -1,0 +1,4 @@
+{
+ "oak":{"buy":[18,21,73],"price":[12,6,0.5],"make":16,"sell":16,"unit":50,"customer":9,"buyer":"Stonebank Design","paid":480,"split":13,"index":1,"q":9,"extra":2,"ship":10,"ret":3,"panel":9,"remove":2},
+ "bay":{"buy":[15,16,58],"price":[12,6,0.5],"make":12,"sell":12,"unit":45,"customer":8,"buyer":"North Quay Office","paid":225,"split":34,"index":2,"q":5,"extra":3,"ship":7,"ret":2,"panel":6,"remove":1}
+}

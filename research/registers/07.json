@@ -1,0 +1,232 @@
+[
+  {
+    "id": "S1",
+    "proposition": "Require each executed detail exactly once with its own movement, product and quantity.",
+    "scope": "workshop/1, trusted independent observations, complete source interval except where specified",
+    "dependencies": [
+      "I1",
+      "U1",
+      "B6"
+    ],
+    "counterexamples": [
+      {
+        "case": "t03",
+        "challenge": "Receipt grouped by movement",
+        "test": "Compare the source detail set and each quantity within the receipt movement."
+      },
+      {
+        "case": "f21",
+        "challenge": "Equal issues joined to the opposite products",
+        "test": "Compare movement and detail to source product identity before summing by product."
+      }
+    ],
+    "remainingLimit": "Conservation alone cannot distinguish product permutations.",
+    "standing": "finite synthetic challenge evidence"
+  },
+  {
+    "id": "S2",
+    "proposition": "A return must identify its actual original outward movement.",
+    "scope": "workshop/1, trusted independent observations, complete source interval except where specified",
+    "dependencies": [
+      "R1",
+      "I2",
+      "T2"
+    ],
+    "counterexamples": [
+      {
+        "case": "f16",
+        "challenge": "Return matched to the most recent shipment",
+        "test": "Verify the original outward movement on the source return against the emitted link."
+      },
+      {
+        "case": "f17",
+        "challenge": "Compound custody and journal lineage",
+        "test": "Check both original movement and allocation endpoints"
+      }
+    ],
+    "remainingLimit": "Party, product and shipment capacity do not establish ancestry.",
+    "standing": "finite synthetic challenge evidence"
+  },
+  {
+    "id": "S3",
+    "proposition": "Charge usage to the actual batch in its original commit.",
+    "scope": "workshop/1, trusted independent observations, complete source interval except where specified",
+    "dependencies": [
+      "P2",
+      "P3",
+      "B5"
+    ],
+    "counterexamples": [
+      {
+        "case": "f01",
+        "challenge": "Actual excess charged to the closing batch",
+        "test": "Check actual component detail per batch and independent warehouse changes at both commits before combining the production family."
+      }
+    ],
+    "remainingLimit": "Closing balances do not identify transient exposure.",
+    "standing": "finite synthetic challenge evidence"
+  },
+  {
+    "id": "S4",
+    "proposition": "Match applied and removed edges to posting endpoints and effective commits.",
+    "scope": "workshop/1, trusted independent observations, complete source interval except where specified",
+    "dependencies": [
+      "A1",
+      "A4",
+      "C1"
+    ],
+    "counterexamples": [
+      {
+        "case": "f03",
+        "challenge": "Correction applied to the other active payment",
+        "test": "Compare the removed allocation key, interim residual and new edge to source history."
+      },
+      {
+        "case": "f09",
+        "challenge": "Credit journal lines crossed between payments",
+        "test": "Verify credit-line ownership from the journal for every allocation and removal."
+      },
+      {
+        "case": "f10",
+        "challenge": "First application deferred by one commit",
+        "test": "Match allocation creation and invoice residual to the actual commit boundary."
+      },
+      {
+        "case": "f17",
+        "challenge": "Compound custody and journal lineage",
+        "test": "Check both original movement and allocation endpoints"
+      }
+    ],
+    "remainingLimit": "Zero residual cannot establish the history or bank clearance.",
+    "standing": "finite synthetic challenge evidence"
+  },
+  {
+    "id": "S5",
+    "proposition": "Match each posted line and net amount to its actual journal line.",
+    "scope": "workshop/1, trusted independent observations, complete source interval except where specified",
+    "dependencies": [
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "counterexamples": [
+      {
+        "case": "f18",
+        "challenge": "One cent shifted between supplier items",
+        "test": "Compare exact net amounts by commercial line with the supplier posting."
+      },
+      {
+        "case": "f02",
+        "challenge": "Credit posting omitted with its opening balance",
+        "test": "Reconcile source credit postings and open balances independently of physical returns."
+      }
+    ],
+    "remainingLimit": "A balanced document permits offsetting errors.",
+    "standing": "finite synthetic challenge evidence"
+  },
+  {
+    "id": "S6",
+    "proposition": "Require dated role evidence for denomination and unit before accepting quantities and amounts.",
+    "scope": "workshop/1, trusted independent observations, complete source interval except where specified",
+    "dependencies": [
+      "T3",
+      "B2"
+    ],
+    "counterexamples": [
+      {
+        "case": "t02",
+        "challenge": "Supplier journal in foreign currency",
+        "test": "Request the register. Quarantine the affected source at the first incompatible commit, preserving the last good cursor. Do not relabel or infer a conversion rate."
+      },
+      {
+        "case": "f06",
+        "challenge": "Commercial catalogue changed to cartons",
+        "test": "Request the unit audit. Quarantine affected commits at the first incompatible line until the producer demonstrates each normalization and replay. Do not rescale money or warehouse rows."
+      },
+      {
+        "case": "f13",
+        "challenge": "Pair conversion applied to quantities already in each",
+        "test": "Check quantities and units against independent source receipt, bill and consumption details and compare the product's physical stock changes."
+      }
+    ],
+    "remainingLimit": "Natural-language overrides require interpretation. Numeric codes do not settle it.",
+    "standing": "finite synthetic challenge evidence"
+  },
+  {
+    "id": "S7",
+    "proposition": "Verify coverage independently and accept only identical retry content for one source cursor.",
+    "scope": "workshop/1, trusted independent observations, complete source interval except where specified",
+    "dependencies": [
+      "B7"
+    ],
+    "counterexamples": [
+      {
+        "case": "t06",
+        "challenge": "Payment emitted again on the next commit",
+        "test": "Compare posting occurrences by payment and journal document across commits."
+      },
+      {
+        "case": "f12",
+        "challenge": "Exact redelivery",
+        "test": "Keep one copy by identity and compare content"
+      },
+      {
+        "case": "f20",
+        "challenge": "Tail lost",
+        "test": "Check independent commit coverage"
+      }
+    ],
+    "remainingLimit": "Parsed equality cannot certify identical transport bytes. A prefix cannot prove its own completeness.",
+    "standing": "finite synthetic challenge evidence"
+  },
+  {
+    "id": "S8",
+    "proposition": "A missing effective register leaves competing business worlds possible.",
+    "scope": "workshop/1, trusted independent observations, complete source interval except where specified",
+    "dependencies": [
+      "T3"
+    ],
+    "counterexamples": [
+      {
+        "case": "t01",
+        "challenge": "Sales documents actually issued in EUR",
+        "test": "Hold the invoice interpretation pending posting-date document currency evidence. A permitted currency list does not identify the currency used."
+      },
+      {
+        "case": "t07",
+        "challenge": "Sales documents actually issued in CHF",
+        "test": "Hold the invoice interpretation pending posting-date document currency evidence. A permitted currency list does not identify the currency used."
+      },
+      {
+        "case": "f04",
+        "challenge": "Historical vendor pack held six pieces",
+        "test": "Seek the posting-date vendor unit definition or an independent line-specific packing record. Keep the bill quantity interpretation unresolved pending that evidence."
+      },
+      {
+        "case": "f19",
+        "challenge": "Historical vendor pack held one piece",
+        "test": "Seek the posting-date vendor unit definition or an independent line-specific packing record. Keep the bill quantity interpretation unresolved pending that evidence."
+      }
+    ],
+    "remainingLimit": "No algorithm distinguishes the members from the shared observations.",
+    "standing": "finite synthetic challenge evidence"
+  },
+  {
+    "id": "S9",
+    "proposition": "Validate status against the post-correction balance even if closing balances later agree.",
+    "scope": "workshop/1, trusted independent observations, complete source interval except where specified",
+    "dependencies": [
+      "A2",
+      "C1"
+    ],
+    "counterexamples": [
+      {
+        "case": "t09",
+        "challenge": "Coverage status carried through reversal",
+        "test": "Check the invoice status against the post-removal balance at that commit."
+      }
+    ],
+    "remainingLimit": "Restricted to known ledger status vocabulary.",
+    "standing": "finite synthetic challenge evidence"
+  }
+]

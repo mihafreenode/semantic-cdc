@@ -1,0 +1,225 @@
+[
+  {
+    "id": "P1",
+    "proposition": "Entering a partial quantity precedes physical completion. Completing q with a backorder posts q output.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [],
+    "counterexamples": [
+      "Edited output demand was ten while physical finished stock was zero."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "P2",
+    "proposition": "Confirmed raw usage follows completed details through the parent production move, even above demand.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "P1",
+      "I1"
+    ],
+    "counterexamples": [
+      "Training demand 24 and execution 26 refute proportional-only use."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "P3",
+    "proposition": "The remainder has another production ID, shared group, next sequence and unadjusted recipe demand.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "P1"
+    ],
+    "counterexamples": [
+      "Remaining demand was 16 despite two extra consumed, ruling out 14."
+    ],
+    "confidence": "medium",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "P4",
+    "proposition": "Reservation of the remainder does not consume stock. Completion clears the reservation and consumes once.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "P2",
+      "P3"
+    ],
+    "counterexamples": [
+      "22 feet on hand with 16 reserved is not six on hand."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "I1",
+    "proposition": "Join a typed detail key to its parent via move_id. Sum completed signed details once per run and unit.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [],
+    "counterexamples": [
+      "Training detail 8 is product 4 under move 11. Move 8 is product 1."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "I2",
+    "proposition": "Split outbound custody occurs per completed transfer, linked by backorder and sale line.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "I1"
+    ],
+    "counterexamples": [
+      "Last delivery three alone loses seven earlier units."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "I3",
+    "proposition": "A split supplier receipt has distinct completed pickings and movements on a shared purchase line.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "I1"
+    ],
+    "counterexamples": [
+      "The second purchase movement shares an order line with the first."
+    ],
+    "confidence": "low prior",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "A1",
+    "proposition": "Separate registrations produce two postings and two reconciliation edges to one invoice debit.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [],
+    "counterexamples": [
+      "The full reconciliation group does not replace the two edges."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "A2",
+    "proposition": "Gross less surviving allocation amounts gives the invoice residual. Exact coverage produces paid here.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "A1"
+    ],
+    "counterexamples": [
+      "At removal gross minus all registered payments gives zero while 200 is open."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "A3",
+    "proposition": "Paid and reconciled can coexist with unmatched payments and open interim account items.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "A1",
+      "A2"
+    ],
+    "counterexamples": [
+      "Zero residual and two false match flags disprove paid implies matched."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "A4",
+    "proposition": "Removing one allocation retains the other. Reapplication creates a new edge and group without replacing either payment.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "A1",
+      "A2"
+    ],
+    "counterexamples": [
+      "Edges 1 and 2 become 2 then 2 and 3. Payment IDs persist."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "R1",
+    "proposition": "A quantity-updating linked return decreases delivered units and increases stock without an automatic credit.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "I2",
+      "A2"
+    ],
+    "counterexamples": [
+      "Training delivered eight while ten remained invoiced and zero was due."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "C1",
+    "proposition": "Rebuild the active reconciliation set at commit boundaries using prior keyed state for deletes.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "A4"
+    ],
+    "counterexamples": [
+      "Before and after both show zero due. The intervening commit reopened 200."
+    ],
+    "confidence": "high",
+    "status": "observed",
+    "limitation": null
+  },
+  {
+    "id": "U1",
+    "proposition": "Multiple executed details on a single parent aggregate by signed quantity without double counting.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "I1"
+    ],
+    "counterexamples": [
+      "Synthetic one-line 7 and two lines 2+5 preserve total but differ in identity."
+    ],
+    "confidence": "medium",
+    "status": "untested",
+    "limitation": "capability: no executed multi-detail parent in this design"
+  },
+  {
+    "id": "U2",
+    "proposition": "Actual bank clearance has occurred.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "A3"
+    ],
+    "counterexamples": [
+      "Two possible external bank histories produce identical records without a bank feed."
+    ],
+    "confidence": "abstain",
+    "status": "indeterminate",
+    "limitation": "observational equivalence conditional on no bank evidence"
+  },
+  {
+    "id": "U3",
+    "proposition": "Every commit can be assigned uniquely to one initiating UI request.",
+    "scope": "Community 18.0.20250101 | single restored EUR workshop | internal location 8 | common units | sufficient stock | manual payments | no external bank feed",
+    "dependencies": [
+      "C1"
+    ],
+    "counterexamples": [
+      "One operator step spans multiple commits without a request correlation key."
+    ],
+    "confidence": "abstain",
+    "status": "indeterminate",
+    "limitation": "missing evidence: no complete request correlation"
+  }
+]

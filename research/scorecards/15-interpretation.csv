@@ -1,0 +1,11 @@
+domain,role,package,review_item,total,exact,fixed_committed_right,fixed_committed_wrong,ambiguous_committed_right,ambiguous_committed_wrong,deferred_fixed,deferred_ambiguous,confident_errors,mean_square_loss
+price,investigator,A,4,5,5,2,0,3,0,0,0,0,0.00764
+price,reader,A,3,5,5,2,0,3,0,0,0,0,0.02176
+price,investigator,B,2,5,4,1,0,0,0,1,3,0,0.35282
+price,investigator,C,5,5,1,1,0,0,0,1,3,0,0.0865
+price,investigator,D,1,5,3,1,1,0,0,0,3,0,0.25644
+factory,investigator,A,4,12,12,12,0,0,0,0,0,0,0.00769
+factory,reader,A,2,12,12,12,0,0,0,0,0,0,0.01694
+factory,investigator,B,3,12,12,12,0,0,0,0,0,0,0.00928
+factory,investigator,C,1,12,12,12,0,0,0,0,0,0,0.01379
+factory,investigator,D,5,12,12,12,0,0,0,0,0,0,0.00482

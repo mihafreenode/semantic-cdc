@@ -1,0 +1,39 @@
+login;;wait 8500;;click button[title="Home Menu"];;text Purchase;;button New;;choose #partner_id_0|Larch Components;;wait 850;;text Add a product;;wait 950;;choose td[name=product_id] input|Birch Panel;;fill td[name=product_qty] input|16;;fill td[name=price_unit] input|12;;wait 850;;text Add a product;;wait 950;;choose td[name=product_id] input|Folding Bracket;;fill td[name=product_qty] input|13;;fill td[name=price_unit] input|6;;wait 850;;text Add a product;;wait 950;;choose td[name=product_id] input|Rubber Foot;;fill td[name=product_qty] input|60;;fill td[name=price_unit] input|0.5;;click .o_form_button_save;;wait 500;;mark rfq
+button Confirm Order;;wait 850;;mark order
+button Receive Products;;wait 600;;mark receipt_before
+click button[name=action_detailed_operations];;wait 1100
+click td[name=quantity];;fill td[name=quantity] input|5;;key Tab;;wait 850
+button Save;;wait 850;;button New;;wait 500
+choose td[name=product_id] input|Birch Panel;;fill td[name=quantity] input|11;;button Save;;wait 850;;mark two
+click .breadcrumb-item:has-text("WH/IN/00001");;wait 850
+click tr.o_data_row:has-text("Rubber Foot") td[name=quantity];;fill td[name=quantity] input|29;;key Tab;;wait 500;;button Validate;;button Create Backorder;;wait 1200;;mark first
+text WH/IN/00002;;wait 800;;button Validate;;wait 850;;mark receipt
+click .breadcrumb-item:has-text("P00001");;button Create Bill;;wait 850;;fill input[id^=invoice_date_]|TODAY;;key Tab;;button Confirm;;wait 850;;mark bill
+click button[title="Home Menu"];;text Manufacturing;;button New;;choose #product_id_0|Boxed Stand;;fill #product_qty_0|12;;key Tab;;wait 400;;button Confirm;;wait 800;;mark mo
+fill #qty_producing_0|7;;key Tab;;wait 850;;click tr.o_data_row:has-text("Rubber Foot") td[name=quantity]
+fill td[name=quantity] input|30;;key Tab;;wait 500;;click .o_form_button_save;;wait 650;;mark edited;;button Produce;;wait 900
+button Confirm;;wait 850
+button Create backorder;;wait 1100;;mark partial
+button Produce All;;wait 850;;mark produced
+click button[title="Home Menu"];;text Sales;;button New;;choose #partner_id_0|Stonebank Design;;text Add a product;;choose td[name=product_template_id] input|Boxed Stand;;fill td[name=product_uom_qty] input|12;;fill td[name=price_unit] input|42.5;;click .o_form_button_save;;wait 500;;mark quote
+button Confirm;;wait 850;;mark sale
+text Delivery;;wait 500;;mark reserved
+click tr.o_data_row:has-text("Boxed Stand") td[name=quantity];;fill td[name=quantity] input|8;;key Tab;;wait 500;;button Validate;;button Create Backorder;;wait 1200;;mark shipone
+text WH/OUT/00002;;wait 850;;button Validate;;wait 850;;mark dispatched
+click .breadcrumb-item:has-text("S00001");;button Create Invoice;;wait 450;;click button[name=create_invoices];;wait 800;;mark draft
+button Confirm;;wait 850;;mark posted
+button Register Payment;;wait 450;;fill #amount_0|208;;key Tab;;wait 500;;mark allocation
+button Create Payment;;wait 2000;;mark final
+button Register Payment;;wait 650
+button Create Payment;;wait 2000;;mark full
+click tr:has-text("208.00") a[title="Journal Entry Info"];;wait 500
+button Unreconcile;;wait 1600;;mark undo
+text Add;;wait 1600;;mark redo
+go /web#id=3&cids=1&menu_id=268&action=342&active_id=1&model=stock.picking&view_type=form;;wait 1200;;expect WH/OUT/00001;;button Return;;wait 800
+click .modal td[name=quantity];;fill .modal td[name=quantity] input|3;;key Tab;;wait 500;;click .modal button[name=create_returns];;wait 1100;;mark return_draft
+button Validate;;wait 850;;mark returned
+go /web#id=2&cids=1&menu_id=268&action=254&active_id=1&model=account.move&view_type=form;;wait 850;;button Credit Note;;wait 850
+button Reverse;;wait 1200
+click td[name=quantity];;fill td[name=quantity] input|3;;key Tab;;wait 850;;click .o_form_button_save;;wait 700;;mark creditdraft
+button Confirm;;wait 850;;mark credit
+

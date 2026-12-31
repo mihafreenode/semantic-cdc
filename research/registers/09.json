@@ -1,0 +1,53 @@
+[
+  {
+    "id": "E9",
+    "proposition": "Slot consistent point and exported snapshot from one replication session define the opening cut.",
+    "dependencies": [
+      "B7",
+      "V15G"
+    ],
+    "counterexample": "Independent WAL observations can advance before the read."
+  },
+  {
+    "id": "C9",
+    "proposition": "One sealed ordered batch replays from the enrolled epoch.",
+    "dependencies": [
+      "E9"
+    ],
+    "counterexample": "Dropping a transaction can leave valid monotone cursors."
+  },
+  {
+    "id": "I9",
+    "proposition": "All authorized purchase lines must match typed IDs, price, unit, quantity, party and company before confirmation.",
+    "dependencies": [
+      "V15E"
+    ],
+    "counterexample": "Earlier purchase had product IDs 1 and 5, lacking bracket 2."
+  },
+  {
+    "id": "A9",
+    "proposition": "Match allocation, invoice, payment journal, credit endpoint and amount at command time.",
+    "dependencies": [
+      "V15P",
+      "V15I"
+    ],
+    "counterexample": "Two equal transfers or stale popover defeat amount selection."
+  },
+  {
+    "id": "H9",
+    "proposition": "Removal preserves the other edge, payment postings and declared frame. Reapplication creates a new edge on the removed endpoints.",
+    "dependencies": [
+      "A9",
+      "A4"
+    ],
+    "counterexample": "Wrong removal plus restoration can have the same closing state."
+  },
+  {
+    "id": "T9",
+    "proposition": "Lost acknowledgement alone never justifies repetition.",
+    "dependencies": [
+      "H9"
+    ],
+    "counterexample": "Same pre-state may reflect delay or nonexecution."
+  }
+]

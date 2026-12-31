@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+services:
+  db:
+    image: postgres@sha256:f377d590e5474681d4d7838635031a2b50647923b7abfa803ce9b5ff35d5c663
+    command: ["postgres","-c","wal_level=logical","-c","max_slot_wal_keep_size=512MB"]
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    networks: [sealed]
+    mem_limit: 2g
+    tmpfs:
+      - /var/lib/postgresql/data:size=1024m
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+  app:
+    image: ${LAB_IMAGE:?choose a laboratory image}
+    networks: [sealed]
+    mem_limit: 3g
+    entrypoint: ["odoo"]
+    command: ["--db_host=db","--db_user=atelier","-d","workshop","--data-dir=/var/lib/odoo","--max-cron-threads=0","--no-database-list","--log-level=critical","--without-demo=all","-i","base,sale_management,purchase_stock,mrp,account,stock_account"]
+    depends_on:
+      db:
+        condition: service_healthy
+  relay:
+    image: ${LAB_IMAGE}
+    entrypoint: ["python3","-B","-c"]
+    command: ["${RELAY_CODE}"]
+    networks: [sealed,edge]
+    cap_drop: [ALL]
+    ports: ["127.0.0.1::8069"]
+networks:
+  sealed:
+    internal: true
+  edge: {}

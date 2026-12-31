@@ -1,0 +1,58 @@
+domain,group,checkpoint,spent,reads,model,compatible,fixed,trial_correct,total,training_misses,confidence,ready,confidence_change,eliminated,action
+price,A,0,2,1 2,near,484,1,1,5,0,50,False,,,7
+price,A,1,3,1 2 7,floor,110,1,1,5,0,45,False,-5,374,6
+price,A,2,4,1 2 7 6,floor,44,1,1,5,0,65,False,20,66,10
+price,A,3,5,1 2 7 6 10,sku,24,1,2,5,0,55,False,-10,20,11
+price,A,4,6,1 2 7 6 10 11,cf,12,1,2,5,0,60,False,5,12,8
+price,A,5,7,1 2 7 6 10 11 8,split,8,1,5,5,0,72,False,12,4,12
+price,A,6,8,1 2 7 6 10 11 8 12,split,4,2,5,5,0,88,True,16,4,STOP
+price,B,0,2,1 2,near,484,1,1,5,0,53,False,,,7
+price,B,1,3,1 2 7,floor,110,1,1,5,0,38,False,-15,374,6
+price,B,2,4,1 2 7 6,floor,44,1,1,5,0,65,False,27,66,10
+price,B,3,5,1 2 7 6 10,sku,24,1,2,5,0,54,False,-11,20,11
+price,B,4,6,1 2 7 6 10 11,cf,12,1,2,5,0,66,False,12,12,8
+price,B,5,7,1 2 7 6 10 11 8,pool,8,1,1,5,0,46,False,-20,4,12
+price,B,6,8,1 2 7 6 10 11 8 12,band,4,2,4,5,0,35,False,-11,4,STOP
+price,C,0,2,1 2,near,484,1,1,5,0,55,False,,,review
+price,C,1,2,1 2,near,484,1,1,5,0,55,False,0,0,7
+price,C,2,3,1 2 7,floor,110,1,1,5,0,45,False,-10,374,6
+price,C,3,4,1 2 7 6,floor,44,1,1,5,0,70,False,25,66,10
+price,C,4,5,1 2 7 6 10,sku,24,1,2,5,0,60,False,-10,20,11
+price,C,5,6,1 2 7 6 10 11,cf,12,1,2,5,0,65,False,5,12,8
+price,C,6,7,1 2 7 6 10 11 8,pool,8,1,1,5,0,48,False,-17,4,12
+price,C,7,8,1 2 7 6 10 11 8 12,table,4,2,1,5,1,38,False,-10,4,STOP
+price,D,0,2,1 2,near,484,1,1,5,0,45,False,,,review
+price,D,1,2,1 2,near,484,1,1,5,0,45,False,0,0,7
+price,D,2,3,1 2 7,floor,110,1,1,5,0,55,False,10,374,6
+price,D,3,4,1 2 7 6,floor,44,1,1,5,0,68,False,13,66,10
+price,D,4,5,1 2 7 6 10,sku,24,1,2,5,0,58,False,-10,20,11
+price,D,5,6,1 2 7 6 10 11,cf,12,1,2,5,0,68,False,10,12,8
+price,D,6,7,1 2 7 6 10 11 8,pool,8,1,1,5,0,55,False,-13,4,12
+price,D,7,8,1 2 7 6 10 11 8 12,mix,4,2,3,5,0,47,False,-8,4,STOP
+factory,A,0,1,N3,one,72,0,10,12,0,30,False,,,E2
+factory,A,1,2,N3 E2,one,12,6,10,12,0,53,False,23,60,E3
+factory,A,2,3,N3 E2 E3,excess,8,7,11,12,0,49,False,-4,4,U3
+factory,A,3,4,N3 E2 E3 U3,variance,2,10,12,12,0,61,False,12,6,U1
+factory,A,4,5,N3 E2 E3 U3 U1,variance,1,12,12,12,0,76,True,15,1,E1
+factory,A,5,6,N3 E2 E3 U3 U1 E1,variance,1,12,12,12,0,84,True,8,0,STOP
+factory,B,0,1,N3,one,72,0,10,12,0,25,False,,,E2
+factory,B,1,2,N3 E2,one,12,6,10,12,0,47,False,22,60,E3
+factory,B,2,3,N3 E2 E3,excess,8,7,11,12,0,56,False,9,4,U3
+factory,B,3,4,N3 E2 E3 U3,variance,2,10,12,12,0,68,False,12,6,E1
+factory,B,4,5,N3 E2 E3 U3 E1,variance,1,12,12,12,0,81,True,13,1,U2
+factory,B,5,6,N3 E2 E3 U3 E1 U2,variance,1,12,12,12,0,87,True,6,0,STOP
+factory,C,0,1,N3,one,72,0,10,12,0,30,False,,,review
+factory,C,1,1,N3,one,72,0,10,12,0,30,False,0,0,E2
+factory,C,2,2,N3 E2,one,12,6,10,12,0,55,False,25,60,E3
+factory,C,3,3,N3 E2 E3,excess,8,7,11,12,0,45,False,-10,4,U3
+factory,C,4,4,N3 E2 E3 U3,variance,2,10,12,12,0,55,False,10,6,E1
+factory,C,5,5,N3 E2 E3 U3 E1,variance,1,12,12,12,0,73,False,18,1,U2
+factory,C,6,6,N3 E2 E3 U3 E1 U2,variance,1,12,12,12,0,84,True,11,0,STOP
+factory,D,0,1,N3,one,72,0,10,12,0,25,False,,,review
+factory,D,1,1,N3,one,72,0,10,12,0,25,False,0,0,E2
+factory,D,2,2,N3 E2,one,12,6,10,12,0,48,False,23,60,E3
+factory,D,3,3,N3 E2 E3,excess,8,7,11,12,0,49,False,1,4,U3
+factory,D,4,4,N3 E2 E3 U3,variance,2,10,12,12,0,60,False,11,6,U2
+factory,D,5,5,N3 E2 E3 U3 U2,variance,2,10,12,12,0,72,False,12,0,E1
+factory,D,6,6,N3 E2 E3 U3 U2 E1,variance,1,12,12,12,0,83,True,11,1,U1
+factory,D,7,7,N3 E2 E3 U3 U2 E1 U1,variance,1,12,12,12,0,89,True,6,0,STOP

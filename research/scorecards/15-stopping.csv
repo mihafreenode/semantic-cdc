@@ -1,0 +1,9 @@
+domain,group,model_adequate,evidence_sufficient,declared_ready,stop,ceiling,unused,post_sufficiency,after_adequate,after_ready,first_full_subset,minimum_same_coverage
+price,A,7,,8,8,8,0,,1,0,,1 2 7 12
+price,B,,,,8,8,0,,,,,1 2 7 12
+price,C,,,,8,8,0,,,,,1 2 7 12
+price,D,,,,8,8,0,,,,,1 2 7 12
+factory,A,4,5,5,6,7,1,1,2,1,N3 E1 E2 U3,N3 E2 U3 U1
+factory,B,4,5,5,6,7,1,1,2,1,N3 E1 E2 U3,N3 E2 U3 E1
+factory,C,4,5,6,6,7,1,1,2,0,N3 E1 E2 U3,N3 E2 U3 E1
+factory,D,4,6,6,7,7,0,1,3,1,N3 E1 E2 U3,N3 E2 U3 E1

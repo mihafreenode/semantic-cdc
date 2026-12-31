@@ -1,0 +1,48 @@
+login;;wait 8500;;click button[title="Home Menu"];;text Purchase;;screen Requests for Quotation;;wait 2000;;button Create;;wait 1200
+pick div[name=partner_id] input|Larch Components;;text Add a product;;wait 850;;pick td[name=product_id] input|Birch Panel
+fill td[name=product_qty] input|19;;fill td[name=price_unit] input|12;;key Tab;;wait 850;;text Add a product;;wait 850;;pick td[name=product_id] input|Folding Bracket;;fill td[name=product_qty] input|20;;fill td[name=price_unit] input|6;;key Tab;;wait 850;;text Add a product;;wait 850;;pick td[name=product_id] input|Rubber Foot;;fill td[name=product_qty] input|72;;fill td[name=price_unit] input|0.5;;click .o_form_button_save;;wait 850;;mark rfq
+button Confirm Order;;wait 850;;mark order
+button Receive Products;;wait 600;;mark receipt_before
+button Edit;;wait 550
+click td[name=qty_done]:visible;;wait 350;;fill input[name=qty_done]|9;;key Tab;;wait 400
+fill input[name=qty_done]|12;;key Tab;;wait 450;;fill input[name=qty_done]|72
+click a:visible:text-is("Add a line");;wait 450;;pick td[name=product_id]:visible input|Birch Panel;;fill input[name=qty_done]|10;;button Save;;wait 850;;mark two
+button Validate;;wait 850;;button Create Backorder;;wait 1200;;mark first
+text WH/IN/00002;;wait 850;;expect WH/IN/00002;;button Validate;;wait 850
+button Apply;;wait 850;;mark receipt
+go /web#cids=1&menu_id=244&action=412&model=purchase.order&view_type=form&id=1;;wait 1150;;button Create Bill;;wait 1200;;wait 900
+button Edit;;wait 600;;fill [name=invoice_date] input|TODAY;;key Tab;;wait 550;;button Save;;wait 600;;button Confirm;;wait 850;;mark bill
+click button[title="Home Menu"];;text Manufacturing;;screen Manufacturing Orders;;wait 2200
+button Create;;wait 850;;pick div[name=product_id] input|Boxed Stand;;fill input[name=product_qty]|15;;key Tab;;wait 550;;button Confirm;;wait 850;;mark mo
+fill input[name=qty_producing]|9;;key Tab;;wait 850
+click tr.o_data_row:has-text("Rubber Foot") td[name=quantity_done];;fill input[name=quantity_done]|38;;key Tab;;wait 500;;click .o_form_button_save;;wait 950;;mark edited
+button Validate;;wait 850
+button Confirm;;wait 850
+button Create backorder;;wait 1100;;mark partial
+button Mark as Done;;wait 850
+button Apply;;wait 1200;;mark produced
+click button[title="Home Menu"];;text Sales;;screen Quotations;;wait 1500;;button Create;;wait 950;;pick div[name=partner_id] input|Stonebank Design;;wait 950;;click a:visible:text-is("Add a product");;wait 850
+pick div[name=product_id] input|Boxed Stand;;fill input[name=product_uom_qty]|15;;fill input[name=price_unit]|48;;click .o_form_button_save;;wait 850;;mark quote
+button Confirm;;wait 850;;mark sale
+click button:visible:has-text("Delivery");;wait 850;;mark reserved;;button Edit;;wait 500;;click td[name=quantity_done]:visible;;fill input[name=quantity_done]|11;;key Tab;;wait 450;;button Save;;wait 850;;button Validate;;button Create Backorder;;wait 1200;;mark shipone
+text WH/OUT/00002;;wait 850;;button Validate;;wait 600
+button Apply;;wait 850;;mark dispatched
+click .breadcrumb-item:has-text("S00001");;button Create Invoice;;wait 450;;click button[name=create_invoices];;wait 800;;mark draft
+button Confirm;;wait 850;;mark posted
+button Register Payment;;wait 950
+fill .modal div[name=amount] input|432;;key Tab;;wait 850;;mark allocation
+button Create Payment;;wait 2000;;mark final
+button Register Payment;;wait 650
+button Create Payment;;wait 2000;;mark full
+reverseBound;;wait 1600;;mark undo
+text Add;;wait 1600;;mark redo
+go /web#id=3&cids=1&menu_id=264&action=329&active_id=1&model=stock.picking&view_type=form;;wait 1200;;expect WH/OUT/00001;;button Return;;wait 850
+click .modal td[name=quantity];;fill .modal td[name=quantity] input|2;;key Tab;;wait 500;;click .modal button[name=create_returns];;wait 1100;;mark return_draft
+button Validate;;wait 850
+button Apply;;wait 850;;mark returned
+go /web#id=2&cids=1&menu_id=264&action=225&active_id=1&model=account.move&view_type=form;;wait 1200;;wait 800
+button Add Credit Note;;wait 850
+button Reverse;;wait 2500
+button Edit;;wait 850;;click td[name=quantity]:visible;;fill input[name=quantity]:visible|2;;key Tab;;wait 850;;click .o_form_button_save;;wait 1100;;mark creditdraft
+button Confirm;;wait 850;;mark credit
+

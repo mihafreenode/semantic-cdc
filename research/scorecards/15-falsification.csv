@@ -1,0 +1,9 @@
+domain,group,first_leader_refuted_at,second_structural_challenge_at,correct_mechanism_proposed_at,model_first_adequate_at,final_visible_contradictions,final_trial_exact,total,corrective_review_effect
+price,A,3,5,7,7,0,5,5,no critic
+price,B,3,5,,,0,4,5,no critic
+price,C,3,5,,,1,1,5,first read redirected
+price,D,3,5,,,0,3,5,critic shortlist exhausted by read 5
+factory,A,3,4,4,4,0,12,12,no critic
+factory,B,3,4,4,4,0,12,12,no critic
+factory,C,3,4,4,4,0,12,12,arithmetic corrected before optional reads
+factory,D,3,4,4,4,0,12,12,sign specific verification prioritized

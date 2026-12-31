@@ -1,0 +1,164 @@
+{
+  "N1": {
+    "inputs": [
+      7,
+      4,
+      24
+    ],
+    "observed": [
+      0,
+      24.0,
+      3.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "N2": {
+    "inputs": [
+      7,
+      4,
+      24
+    ],
+    "observed": [
+      null,
+      null,
+      null,
+      0,
+      42.0,
+      42,
+      null,
+      null,
+      null
+    ]
+  },
+  "N3": {
+    "inputs": [
+      7,
+      4,
+      24
+    ],
+    "observed": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      42,
+      1,
+      0
+    ]
+  },
+  "E1": {
+    "inputs": [
+      9,
+      7,
+      43
+    ],
+    "observed": [
+      0,
+      43.0,
+      2.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "E2": {
+    "inputs": [
+      9,
+      7,
+      43
+    ],
+    "observed": [
+      null,
+      null,
+      null,
+      0,
+      55.0,
+      54,
+      null,
+      null,
+      null
+    ]
+  },
+  "E3": {
+    "inputs": [
+      9,
+      7,
+      43
+    ],
+    "observed": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      55,
+      2,
+      0
+    ]
+  },
+  "U1": {
+    "inputs": [
+      6,
+      5,
+      28
+    ],
+    "observed": [
+      0,
+      28.0,
+      1.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "U2": {
+    "inputs": [
+      6,
+      5,
+      28
+    ],
+    "observed": [
+      null,
+      null,
+      null,
+      0,
+      34.0,
+      36,
+      null,
+      null,
+      null
+    ]
+  },
+  "U3": {
+    "inputs": [
+      6,
+      5,
+      28
+    ],
+    "observed": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      34,
+      2,
+      1
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "id": "P12-01",
+    "claim": "Draft supplier units followed received A and ordered B",
+    "scope": "positive partial receipts",
+    "version": "13 Community",
+    "evidence": "bill",
+    "dependencies": [
+      "uirisxx",
+      "ureed",
+      "product identity",
+      "unchanged setup"
+    ],
+    "counterexample": "A and B contradict either uniform policy",
+    "limit": "prior bills and returns untested",
+    "verify": [
+      "phase12/money.py",
+      "[local evidence]"
+    ],
+    "status": "observed within scope"
+  },
+  {
+    "id": "P12-02",
+    "claim": "Draft customer units followed ordered A and dispatched B",
+    "scope": "regular first draft",
+    "version": "13 Community",
+    "evidence": "shipone,draft",
+    "dependencies": [
+      "uirisxx",
+      "ureed",
+      "product identity",
+      "unchanged setup"
+    ],
+    "counterexample": "uniform delivered fails on A",
+    "limit": "availability alone does not establish draft execution",
+    "verify": [
+      "phase12/money.py",
+      "[local evidence]"
+    ],
+    "status": "observed within scope"
+  },
+  {
+    "id": "P12-03",
+    "claim": "Selling prices included tax for A and excluded it for B",
+    "scope": "20 percent and no discounts",
+    "version": "13 Community",
+    "evidence": "quote,draft",
+    "dependencies": [
+      "uirisxx",
+      "ureed",
+      "product identity",
+      "unchanged setup"
+    ],
+    "counterexample": "adding tax on A overstates the new line by EUR 66",
+    "limit": "different fiscal treatment remains possible",
+    "verify": [
+      "phase12/money.py",
+      "[local evidence]"
+    ],
+    "status": "observed within scope"
+  },
+  {
+    "id": "P12-04",
+    "claim": "No within-pair evidence-supported coverage difference observed",
+    "scope": "six matched menu pairs",
+    "version": "13 Community",
+    "evidence": "scores.jsonl",
+    "dependencies": [
+      "answers",
+      "verdict",
+      "paired PNG identity"
+    ],
+    "counterexample": "F S provides only indirect quantity support and no tax decision",
+    "limit": "open-ended choice and generalization unknown",
+    "verify": [
+      "phase12/analyze.py",
+      "phase12/contrast.py"
+    ],
+    "status": "observed within scope"
+  }
+]

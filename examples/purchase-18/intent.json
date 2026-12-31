@@ -1,0 +1,25 @@
+{
+  "id": 1,
+  "name": "P00001",
+  "partner": 7,
+  "items": [
+    [
+      1,
+      "Birch Panel",
+      12,
+      12
+    ],
+    [
+      2,
+      "Folding Bracket",
+      12,
+      4
+    ],
+    [
+      3,
+      "Rubber Foot",
+      48,
+      1
+    ]
+  ]
+}

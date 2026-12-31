@@ -1,0 +1,1293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "GoodsReceived": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "detail": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "movement": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "product": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "quantity": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              },
+              "unit": {
+                "const": "each"
+              },
+              "origin": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "destination": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "purchaseLine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "salesLine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "returnedMovement": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "detail",
+              "movement",
+              "product",
+              "quantity",
+              "unit",
+              "origin",
+              "destination",
+              "purchaseLine",
+              "salesLine",
+              "returnedMovement"
+            ]
+          }
+        },
+        "priorTransfer": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "party": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "lines",
+        "priorTransfer",
+        "party"
+      ]
+    },
+    "GoodsDelivered": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "detail": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "movement": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "product": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "quantity": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              },
+              "unit": {
+                "const": "each"
+              },
+              "origin": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "destination": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "purchaseLine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "salesLine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "returnedMovement": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "detail",
+              "movement",
+              "product",
+              "quantity",
+              "unit",
+              "origin",
+              "destination",
+              "purchaseLine",
+              "salesLine",
+              "returnedMovement"
+            ]
+          }
+        },
+        "priorTransfer": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "party": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "lines",
+        "priorTransfer",
+        "party"
+      ]
+    },
+    "GoodsReturned": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "detail": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "movement": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "product": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "quantity": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              },
+              "unit": {
+                "const": "each"
+              },
+              "origin": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "destination": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "purchaseLine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "salesLine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "returnedMovement": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "detail",
+              "movement",
+              "product",
+              "quantity",
+              "unit",
+              "origin",
+              "destination",
+              "purchaseLine",
+              "salesLine",
+              "returnedMovement"
+            ]
+          }
+        },
+        "priorTransfer": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "party": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "lines",
+        "priorTransfer",
+        "party"
+      ]
+    },
+    "MaterialsConsumed": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "detail": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "movement": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "product": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "quantity": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              },
+              "unit": {
+                "const": "each"
+              },
+              "origin": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "destination": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "purchaseLine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "salesLine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "returnedMovement": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "detail",
+              "movement",
+              "product",
+              "quantity",
+              "unit",
+              "origin",
+              "destination",
+              "purchaseLine",
+              "salesLine",
+              "returnedMovement"
+            ]
+          }
+        },
+        "productionGroup": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      },
+      "required": [
+        "lines",
+        "productionGroup",
+        "sequence"
+      ]
+    },
+    "ProductionCompleted": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "detail": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "movement": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "product": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "quantity": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              },
+              "unit": {
+                "const": "each"
+              },
+              "origin": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "destination": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "purchaseLine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "salesLine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "returnedMovement": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "detail",
+              "movement",
+              "product",
+              "quantity",
+              "unit",
+              "origin",
+              "destination",
+              "purchaseLine",
+              "salesLine",
+              "returnedMovement"
+            ]
+          }
+        },
+        "productionGroup": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      },
+      "required": [
+        "lines",
+        "productionGroup",
+        "sequence"
+      ]
+    },
+    "StockChanged": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "location": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "delta": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "unit": {
+          "const": "each"
+        }
+      },
+      "required": [
+        "product",
+        "location",
+        "delta",
+        "unit"
+      ]
+    },
+    "InvoicePosted": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "party": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "currency": {
+          "const": "EUR"
+        },
+        "net": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "tax": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "gross": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "line": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "product": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "unit": {
+                "const": "each"
+              },
+              "quantity": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              },
+              "net": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              }
+            },
+            "required": [
+              "line",
+              "product",
+              "unit",
+              "quantity",
+              "net"
+            ]
+          }
+        }
+      },
+      "required": [
+        "party",
+        "currency",
+        "net",
+        "tax",
+        "gross",
+        "items"
+      ]
+    },
+    "SupplierBillPosted": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "party": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "currency": {
+          "const": "EUR"
+        },
+        "net": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "tax": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "gross": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "line": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "product": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "unit": {
+                "const": "each"
+              },
+              "quantity": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              },
+              "net": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              }
+            },
+            "required": [
+              "line",
+              "product",
+              "unit",
+              "quantity",
+              "net"
+            ]
+          }
+        }
+      },
+      "required": [
+        "party",
+        "currency",
+        "net",
+        "tax",
+        "gross",
+        "items"
+      ]
+    },
+    "CreditNotePosted": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "party": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "currency": {
+          "const": "EUR"
+        },
+        "net": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "tax": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "gross": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "line": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "product": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "unit": {
+                "const": "each"
+              },
+              "quantity": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              },
+              "net": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+              }
+            },
+            "required": [
+              "line",
+              "product",
+              "unit",
+              "quantity",
+              "net"
+            ]
+          }
+        },
+        "invoice": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      },
+      "required": [
+        "party",
+        "currency",
+        "net",
+        "tax",
+        "gross",
+        "items",
+        "invoice"
+      ]
+    },
+    "PaymentPosted": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "posting": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "party": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "amount": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "currency": {
+          "const": "EUR"
+        }
+      },
+      "required": [
+        "posting",
+        "party",
+        "amount",
+        "currency"
+      ]
+    },
+    "PaymentAllocated": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "payment": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "debitLine": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "creditLine": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "amount": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "currency": {
+          "const": "EUR"
+        }
+      },
+      "required": [
+        "invoice",
+        "payment",
+        "debitLine",
+        "creditLine",
+        "amount",
+        "currency"
+      ]
+    },
+    "AllocationRemoved": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "payment": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "debitLine": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "creditLine": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "amount": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "currency": {
+          "const": "EUR"
+        }
+      },
+      "required": [
+        "invoice",
+        "payment",
+        "debitLine",
+        "creditLine",
+        "amount",
+        "currency"
+      ]
+    },
+    "OpenAmountChanged": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+        },
+        "currency": {
+          "const": "EUR"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "partial",
+            "covered"
+          ]
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "status"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "workshop/1"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+    },
+    "cursor": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "previous": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "transaction": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/GoodsReceived/[0-9]+$"
+              },
+              "type": {
+                "const": "GoodsReceived"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/GoodsReceived"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/GoodsDelivered/[0-9]+$"
+              },
+              "type": {
+                "const": "GoodsDelivered"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/GoodsDelivered"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/GoodsReturned/[0-9]+$"
+              },
+              "type": {
+                "const": "GoodsReturned"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/GoodsReturned"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/MaterialsConsumed/[0-9]+$"
+              },
+              "type": {
+                "const": "MaterialsConsumed"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/MaterialsConsumed"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/ProductionCompleted/[0-9]+$"
+              },
+              "type": {
+                "const": "ProductionCompleted"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/ProductionCompleted"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/StockChanged/[0-9]+$"
+              },
+              "type": {
+                "const": "StockChanged"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/StockChanged"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/InvoicePosted/[0-9]+$"
+              },
+              "type": {
+                "const": "InvoicePosted"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/InvoicePosted"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/SupplierBillPosted/[0-9]+$"
+              },
+              "type": {
+                "const": "SupplierBillPosted"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/SupplierBillPosted"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/CreditNotePosted/[0-9]+$"
+              },
+              "type": {
+                "const": "CreditNotePosted"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/CreditNotePosted"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/PaymentPosted/[0-9]+$"
+              },
+              "type": {
+                "const": "PaymentPosted"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/PaymentPosted"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/PaymentAllocated/[0-9]+$"
+              },
+              "type": {
+                "const": "PaymentAllocated"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/PaymentAllocated"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/AllocationRemoved/[0-9]+$"
+              },
+              "type": {
+                "const": "AllocationRemoved"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/AllocationRemoved"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+/[0-9]+/OpenAmountChanged/[0-9]+$"
+              },
+              "type": {
+                "const": "OpenAmountChanged"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "data": {
+                "$ref": "#/$defs/OpenAmountChanged"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "key",
+              "data"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "source",
+    "cursor",
+    "previous",
+    "transaction",
+    "events"
+  ]
+}

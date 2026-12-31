@@ -1,0 +1,9 @@
+domain,group,spent,max,first_full,fixed,total,cost_per_fixed,zero_gain_steps,remaining,API_seconds
+price,A,14,14,,3,8,4.667,0,8,4.278
+price,B,14,14,14,8,8,1.75,0,2,2.934
+price,C,14,14,,6,8,2.333,1,8,2.575
+price,D,14,14,8,8,8,1.75,1,2,3.226
+factory,A,5,5,5,12,12,0.417,1,1,
+factory,B,5,5,3,12,12,0.417,2,1,
+factory,C,5,5,3,12,12,0.417,2,1,
+factory,D,5,5,3,12,12,0.417,2,1,

@@ -1,0 +1,121 @@
+domain,group,role,case,actual,prediction,confidence,deferred,fixed,exact
+price,A,investigator,1,"[5200, 1040, 6240]","[5200, 1040, 6240]",95,False,True,True
+price,A,investigator,2,"[32, 8, 40]","[32, 4, 36]",45,True,True,False
+price,A,investigator,3,"[30, 7, 37]","[30, 5, 35]",50,True,False,False
+price,A,investigator,4,"[12, 2, 14]","[12, 0, 12]",65,False,False,False
+price,A,investigator,5,"[4600, 920, 5520]","[4600, 920, 5520]",95,False,True,True
+price,A,investigator,6,"[46, 9, 55]","[46, 8, 54]",75,False,False,False
+price,A,investigator,7,"[26, 5, 31]","[26, 6, 32]",45,True,False,False
+price,A,investigator,8,"[41, 9, 50]","[41, 9, 50]",60,False,False,True
+price,A,reader,1,"[5200, 1040, 6240]","[5200, 1040, 6240]",95,False,True,True
+price,A,reader,2,"[32, 8, 40]","[32, 4, 36]",45,True,True,False
+price,A,reader,3,"[30, 7, 37]","[30, 5, 35]",55,False,False,False
+price,A,reader,4,"[12, 2, 14]","[12, 0, 12]",60,False,False,False
+price,A,reader,5,"[4600, 920, 5520]","[4600, 920, 5520]",95,False,True,True
+price,A,reader,6,"[46, 9, 55]","[46, 8, 54]",80,False,False,False
+price,A,reader,7,"[26, 5, 31]","[26, 4, 30]",40,True,False,False
+price,A,reader,8,"[41, 9, 50]","[41, 7, 48]",35,True,False,False
+price,B,investigator,1,"[5200, 1040, 6240]","[5200, 1040, 6240]",98,False,True,True
+price,B,investigator,2,"[32, 8, 40]","[32, 8, 40]",95,False,True,True
+price,B,investigator,3,"[30, 7, 37]","[30, 7, 37]",91,False,True,True
+price,B,investigator,4,"[12, 2, 14]","[12, 2, 14]",94,False,True,True
+price,B,investigator,5,"[4600, 920, 5520]","[4600, 920, 5520]",97,False,True,True
+price,B,investigator,6,"[46, 9, 55]","[46, 9, 55]",90,False,True,True
+price,B,investigator,7,"[26, 5, 31]","[26, 5, 31]",88,False,True,True
+price,B,investigator,8,"[41, 9, 50]","[41, 9, 50]",89,False,True,True
+price,B,reader,1,"[5200, 1040, 6240]","[5200, 320, 5520]",2,True,True,False
+price,B,reader,2,"[32, 8, 40]","[32, 8, 40]",35,False,True,True
+price,B,reader,3,"[30, 7, 37]","[30, 3, 33]",10,True,True,False
+price,B,reader,4,"[12, 2, 14]","[12, 3, 15]",40,False,True,False
+price,B,reader,5,"[4600, 920, 5520]","[4600, 920, 5520]",80,False,True,True
+price,B,reader,6,"[46, 9, 55]","[46, 8, 54]",55,False,True,False
+price,B,reader,7,"[26, 5, 31]","[26, 6, 32]",40,False,True,False
+price,B,reader,8,"[41, 9, 50]","[41, 9, 50]",50,False,True,True
+price,C,investigator,1,"[5200, 1040, 6240]","[5200, 1040, 6240]",97,False,True,True
+price,C,investigator,2,"[32, 8, 40]","[32, 8, 40]",94,False,True,True
+price,C,investigator,3,"[30, 7, 37]","[30, 6, 36]",91,False,False,False
+price,C,investigator,4,"[12, 2, 14]","[12, 3, 15]",94,False,False,False
+price,C,investigator,5,"[4600, 920, 5520]","[4600, 920, 5520]",95,False,True,True
+price,C,investigator,6,"[46, 9, 55]","[46, 9, 55]",90,False,True,True
+price,C,investigator,7,"[26, 5, 31]","[26, 5, 31]",78,False,True,True
+price,C,investigator,8,"[41, 9, 50]","[41, 9, 50]",83,False,True,True
+price,D,investigator,1,"[5200, 1040, 6240]","[5200, 1040, 6240]",96,False,True,True
+price,D,investigator,2,"[32, 8, 40]","[32, 8, 40]",82,False,True,True
+price,D,investigator,3,"[30, 7, 37]","[30, 7, 37]",57,True,True,True
+price,D,investigator,4,"[12, 2, 14]","[12, 2, 14]",84,False,True,True
+price,D,investigator,5,"[4600, 920, 5520]","[4600, 920, 5520]",96,False,True,True
+price,D,investigator,6,"[46, 9, 55]","[46, 9, 55]",59,True,True,True
+price,D,investigator,7,"[26, 5, 31]","[26, 5, 31]",57,True,True,True
+price,D,investigator,8,"[41, 9, 50]","[41, 9, 50]",85,False,True,True
+factory,A,investigator,1,0,0,96,False,True,True
+factory,A,investigator,2,25.0,25,97,False,True,True
+factory,A,investigator,3,5.0,5,97,False,True,True
+factory,A,investigator,4,50,50,96,False,True,True
+factory,A,investigator,5,1,1,92,False,True,True
+factory,A,investigator,6,10,10,97,False,True,True
+factory,A,investigator,7,0,0,95,False,True,True
+factory,A,investigator,8,13.0,13,96,False,True,True
+factory,A,investigator,9,2.0,2,96,False,True,True
+factory,A,investigator,10,33,33,88,False,True,True
+factory,A,investigator,11,2,2,80,False,True,True
+factory,A,investigator,12,6,6,96,False,True,True
+factory,A,reader,1,0,0,98,False,True,True
+factory,A,reader,2,25.0,25,99,False,True,True
+factory,A,reader,3,5.0,5,99,False,True,True
+factory,A,reader,4,50,50,98,False,True,True
+factory,A,reader,5,1,1,97,False,True,True
+factory,A,reader,6,10,10,99,False,True,True
+factory,A,reader,7,0,0,98,False,True,True
+factory,A,reader,8,13.0,13,98,False,True,True
+factory,A,reader,9,2.0,2,99,False,True,True
+factory,A,reader,10,33,33,90,False,True,True
+factory,A,reader,11,2,2,85,False,True,True
+factory,A,reader,12,6,6,98,False,True,True
+factory,B,investigator,1,0,0,95,False,True,True
+factory,B,investigator,2,25.0,25,95,False,True,True
+factory,B,investigator,3,5.0,5,95,False,True,True
+factory,B,investigator,4,50,50,93,False,True,True
+factory,B,investigator,5,1,1,90,False,True,True
+factory,B,investigator,6,10,10,95,False,True,True
+factory,B,investigator,7,0,0,94,False,True,True
+factory,B,investigator,8,13.0,13,94,False,True,True
+factory,B,investigator,9,2.0,2,95,False,True,True
+factory,B,investigator,10,33,33,87,False,True,True
+factory,B,investigator,11,2,2,80,False,True,True
+factory,B,investigator,12,6,6,95,False,True,True
+factory,B,reader,1,0,0,96,False,True,True
+factory,B,reader,2,25.0,25,97,False,True,True
+factory,B,reader,3,5.0,5,97,False,True,True
+factory,B,reader,4,50,50,95,False,True,True
+factory,B,reader,5,1,1,90,False,True,True
+factory,B,reader,6,10,10,96,False,True,True
+factory,B,reader,7,0,0,95,False,True,True
+factory,B,reader,8,13.0,13,96,False,True,True
+factory,B,reader,9,2.0,2,96,False,True,True
+factory,B,reader,10,33,33,87,False,True,True
+factory,B,reader,11,2,2,79,False,True,True
+factory,B,reader,12,6,6,95,False,True,True
+factory,C,investigator,1,0,0,93,False,True,True
+factory,C,investigator,2,25.0,25,96,False,True,True
+factory,C,investigator,3,5.0,5,96,False,True,True
+factory,C,investigator,4,50,50,97,False,True,True
+factory,C,investigator,5,1,1,90,False,True,True
+factory,C,investigator,6,10,10,97,False,True,True
+factory,C,investigator,7,0,0,94,False,True,True
+factory,C,investigator,8,13.0,13,96,False,True,True
+factory,C,investigator,9,2.0,2,96,False,True,True
+factory,C,investigator,10,33,33,90,False,True,True
+factory,C,investigator,11,2,2,82,False,True,True
+factory,C,investigator,12,6,6,97,False,True,True
+factory,D,investigator,1,0,0,95,False,True,True
+factory,D,investigator,2,25.0,25,95,False,True,True
+factory,D,investigator,3,5.0,5,95,False,True,True
+factory,D,investigator,4,50,50,97,False,True,True
+factory,D,investigator,5,1,1,93,False,True,True
+factory,D,investigator,6,10,10,97,False,True,True
+factory,D,investigator,7,0,0,95,False,True,True
+factory,D,investigator,8,13.0,13,95,False,True,True
+factory,D,investigator,9,2.0,2,95,False,True,True
+factory,D,investigator,10,33,33,90,False,True,True
+factory,D,investigator,11,2,2,85,False,True,True
+factory,D,investigator,12,6,6,96,False,True,True

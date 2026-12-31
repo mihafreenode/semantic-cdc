@@ -1,0 +1,92 @@
+[
+  {
+    "id": "13-C",
+    "proposition": "Only the paired exported snapshot, lab epoch and complete sealed publication authorize replay.",
+    "scope": "13.0.20221005 isolated workshop",
+    "dependencies": "observer identity, pgoutput, nine eligible relations, empty transactional opening",
+    "counterexample": "Lost transaction with valid B/C around remaining ones",
+    "status": "discovery-supported, see separate qualification verdict",
+    "limits": "A raw stream or LSN gaps alone cannot prove completeness",
+    "mechanism": "A17"
+  },
+  {
+    "id": "13-R",
+    "proposition": "A positive detail may lack its movement until validation. Completion requires the link and a stock witness.",
+    "scope": "13.0.20221005 isolated workshop",
+    "dependencies": "confirmed vendor identity, Units, locations 4 and 8",
+    "counterexample": "uguide detail 4 null then move 1",
+    "status": "discovery-supported, see separate qualification verdict",
+    "limits": "Unattached lines outside assigned inbound context not validated",
+    "mechanism": "A08"
+  },
+  {
+    "id": "13-M",
+    "proposition": "Recordings are provisional until closure. Use all completed detail identities once including extra movements.",
+    "scope": "13.0.20221005 isolated workshop",
+    "dependencies": "one production per group, workshop units and routes",
+    "counterexample": "uguide feet 38 then 24 close as 60 plus 2",
+    "status": "discovery-supported, see separate qualification verdict",
+    "limits": "No native sequence evidenced. Ordinal 1 derived for singleton family only. No physical shop-floor time assertion",
+    "mechanism": "A08"
+  },
+  {
+    "id": "13-T",
+    "proposition": "Ledger tax is checked against commercial amounts and tax lines.",
+    "scope": "13.0.20221005 isolated workshop",
+    "dependencies": "EUR, configured 20 percent rate, one tax",
+    "counterexample": "Tax 15% caption despite 144 on 720",
+    "status": "discovery-supported, see separate qualification verdict",
+    "limits": "Legal tax applicability and correctness of caption need authority",
+    "mechanism": "A09"
+  },
+  {
+    "id": "13-P",
+    "proposition": "Draft payment creation does not establish a posting. Require a posted balanced pair with same payment on journal lines.",
+    "scope": "13.0.20221005 isolated workshop",
+    "dependencies": "EUR, bank debit 35, receivable 6",
+    "counterexample": "uguide transactions 2233 then 2234",
+    "status": "discovery-supported, see separate qualification verdict",
+    "limits": "No statement clearing inferred. Split journals outside domain",
+    "mechanism": "A09"
+  },
+  {
+    "id": "13-A",
+    "proposition": "Remove the allocation for the authorized registration, preserve the other and reapply to the same endpoints.",
+    "scope": "13.0.20221005 isolated workshop",
+    "dependencies": "distinct posting memo, matching popup and two allocations, quiescent clone",
+    "counterexample": "Equal amounts leave identical residual for wrong target",
+    "status": "discovery-supported, see separate qualification verdict",
+    "limits": "Concurrent edits or duplicate memo require abstention",
+    "mechanism": "A18"
+  },
+  {
+    "id": "13-B",
+    "proposition": "An invoice with partial coverage may still carry not_paid. Derive coverage from active allocations and residual.",
+    "scope": "13.0.20221005 isolated workshop",
+    "dependencies": "single term, no discounts, EUR, no write-off",
+    "counterexample": "uguide partial 432 of 864",
+    "status": "discovery-supported, see separate qualification verdict",
+    "limits": "Status alone cannot separate partial from open",
+    "mechanism": "A09"
+  },
+  {
+    "id": "13-U",
+    "proposition": "A physical return points at a delivery. A separately posted credit points at an invoice.",
+    "scope": "13.0.20221005 isolated workshop",
+    "dependencies": "one original delivery chosen, one paid invoice, no cash refund",
+    "counterexample": "Return leaves residuals unchanged",
+    "status": "discovery-supported, see separate qualification verdict",
+    "limits": "No unique causal link between credit and return inferred",
+    "mechanism": "A15"
+  },
+  {
+    "id": "13-Q",
+    "proposition": "Confirm only a draft matching vendor, units, ordered lines, prices and currency.",
+    "scope": "13.0.20221005 isolated workshop",
+    "dependencies": "fixed purchase master, product IDs 1-3",
+    "counterexample": "synthetic substituted product",
+    "status": "discovery-supported, see separate qualification verdict",
+    "limits": "Product equivalence after changes in master data unknown",
+    "mechanism": "A19"
+  }
+]

@@ -1,0 +1,188 @@
+{
+  "status": "[Connected journeys](docs/workshop.md) cover one retired manufacturing and accounting case per release on new installations. [Cold-start instructions](docs/cold-start.md) and [validation results](docs/validation.md) cover fresh image and browser downloads. Migration and production use remain untested.",
+  "versions": [
+    [
+      "18",
+      "Passed",
+      "Passed",
+      "Reference workshop"
+    ],
+    [
+      "17",
+      "Passed",
+      "Passed",
+      "Matched replay"
+    ],
+    [
+      "15",
+      "Passed",
+      "Passed",
+      "Qualified on follow-up"
+    ],
+    [
+      "13",
+      "Passed",
+      "Passed",
+      "Corrected evaluator in first trial"
+    ]
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "state": "frozen-reviewed",
+      "title": "The missing brackets",
+      "result": "The repeat bought panels and a different foot product. It omitted brackets. Both customer invoices had €376 outstanding, while original bracket and foot stock ended at −10 and −40 in the repeat. A faithful adapter can report an unintended purchase accurately. The pilot failed repeatability."
+    },
+    {
+      "id": 2,
+      "state": "frozen-reviewed",
+      "title": "Repeatability",
+      "result": "The second pilot passed its four applicable gates but only just met the semantic threshold. Workflow recovery and understanding needed separate scores."
+    },
+    {
+      "id": 3,
+      "state": "frozen-reviewed",
+      "title": "Choosing a contrast",
+      "result": "Two unseen journeys supported ten conditional answers each. Deliberately separating billing, ordering and consumption made competing quantity interpretations testable."
+    },
+    {
+      "id": 4,
+      "state": "frozen-reviewed",
+      "title": "What paid means",
+      "result": "The invoice displayed PAID with two reconciled but unmatched payments. Removing one allocation reopened debt while both payment entries survived. External settlement remained unknown."
+    },
+    {
+      "id": 5,
+      "state": "frozen-reviewed",
+      "title": "Reference integration",
+      "result": "An independent evaluation matched 80 of 80 expected event occurrences in the supplied slices. Two exports reproduced byte for byte. This bounded offline result does not cover arbitrary settings or live operation."
+    },
+    {
+      "id": 6,
+      "state": "frozen-reviewed",
+      "title": "One release back",
+      "result": "The consumer contract survived matched Community 17 tasks. Payment links and posting state needed adaptation despite 337 of 356 tracked columns retaining name and SQL type."
+    },
+    {
+      "id": 7,
+      "state": "frozen-reviewed",
+      "title": "Silent incompatibilities",
+      "result": "Controlled mutations included twelve seeded failures, seven clean cases and two indistinguishable histories. Preserved totals could coexist with wrong effects. No candidate earned unattended approval. These were synthetic challenges."
+    },
+    {
+      "id": 8,
+      "state": "frozen-reviewed",
+      "title": "A failed qualification",
+      "result": "The full-length Community 15 journey reversed the wrong payment and failed capture enrollment. Reconstructing the observed effect did not validate the instruction. Keep this failure separate from the successful follow-up."
+    },
+    {
+      "id": 9,
+      "state": "frozen-reviewed",
+      "title": "Identity under ties",
+      "result": "Two new Community 15 journeys passed the identity-aware checks. An amount-only witness refused a deliberate tie. The original runner still fails there. The stronger check followed the actual deleted allocation edge."
+    },
+    {
+      "id": 10,
+      "state": "frozen-reviewed",
+      "title": "Historical distance",
+      "result": "Community 13 retained 274 of 332 tracked columns from the preceding profile by name and SQL type. Two 52-commit journeys passed. The evaluator needed correction during the first, limiting prospective credit. These were fresh installations."
+    },
+    {
+      "id": 11,
+      "state": "frozen-reviewed",
+      "title": "Masked observations",
+      "result": "All twelve investigators already favored the correct binary answers before seeing evidence. Masking did not reduce measured recovery here. The design could not attribute success to discovery alone."
+    },
+    {
+      "id": 12,
+      "state": "frozen-reviewed",
+      "title": "Same evidence, different roles",
+      "result": "Active selectors and passive partners given the same records ended with equal supported answers and deferrals. One pair lacked customer-specific pricing evidence. Choice alone showed no advantage."
+    },
+    {
+      "id": 13,
+      "state": "frozen-reviewed",
+      "title": "Buying information",
+      "result": "With a supplied arithmetic family, both formal-assisted investigators resolved seven observable questions per company at half the experimental units of unaided active investigation. A standard battery reached the same coverage. Units exclude general model discovery. The selected contrast cost 3 units in each company, compared with 9 for the battery."
+    },
+    {
+      "id": 14,
+      "state": "frozen-reviewed",
+      "title": "A perfect fit",
+      "result": "The autonomous pricing rule fit every observed header but missed two unseen outcomes at 91% and 94% confidence. A selected test left four possible tax assignments intact. The manufacturing rule fared better."
+    },
+    {
+      "id": 15,
+      "state": "frozen-reviewed",
+      "title": "Criticism and stopping",
+      "result": "Independent criticism did not improve predictive accuracy in this round. Only the conventional investigator predicted all five unseen quotes. Separately, both underuse orders had a completed zero-demand movement with no detail at close."
+    },
+    {
+      "id": 16,
+      "state": "frozen-reviewed",
+      "title": "Replay and shared mistakes",
+      "result": "Every final pricing model fit its records. Exact unseen headers out of five were 4 conventional, 2 replay, 4 paired and 3 paired with complementary methods. All teams withheld operational readiness. Replay caught an earlier one-cent discrepancy returning. On the plant task all four final models predicted both orders. Pooling exposed a reservation error in one member’s rule. One trial per domain cannot rank strategies. Both members of each pricing pair made the same errors. A revision reintroduced an eight-cent tax where seven was observed."
+    }
+  ],
+  "examples": [
+    [
+      1,
+      "The right invoice balance means the workflow succeeded.",
+      "We forgot to buy the brackets. Both runs still showed €376 due."
+    ],
+    [
+      15,
+      "Every completed movement has details.",
+      "A completed movement had zero demand and no detail at close."
+    ],
+    [
+      4,
+      "PAID proves bank settlement.",
+      "Both payments were still unmatched. Clearance was unknown."
+    ],
+    [
+      8,
+      "Faithful reconstruction proves the intended correction ran.",
+      "The workflow reversed the wrong payment."
+    ],
+    [
+      14,
+      "A perfect fit establishes correctness.",
+      "The model missed two prices at 91% and 94% confidence."
+    ],
+    [
+      16,
+      "A revised rule keeps the fixes we already made.",
+      "A previously correct seven-cent tax became eight cents. Replay caught it."
+    ],
+    [
+      9,
+      "The amount identifies the payment.",
+      "Equal amounts required tracking the allocation itself."
+    ],
+    [
+      11,
+      "Masking names removes prior knowledge.",
+      "All twelve investigators favored the correct answers before any evidence."
+    ],
+    [
+      13,
+      "The most extensive battery must recover more.",
+      "With a supplied model, a single quote matched the battery’s coverage."
+    ],
+    [
+      16,
+      "A clean replay predicts the next quote.",
+      "Every final pricing model passed replay and missed at least one new quote."
+    ]
+  ],
+  "featured": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "highlights": "In [one pricing study](research/reports/13.md), agents enumerated 128 possible policies. A carefully chosen quote settled all seven observable questions in each company for **3 experimental units**, versus 9 for the standard battery. Reading a quote cost one unit and creating one cost three. Both approaches reached the same coverage. The investigators had been given the model family.\n\n[Later](research/reports/16.md), every final rule fit every quote its author had seen. The teams still missed **one to three of five** new quotes. Independent investigators were more useful on the factory floor. One had observed 55 feet recorded but only 54 reserved. Pooling that evidence ruled out the other’s prediction of 55 reserved without another experiment."
+}

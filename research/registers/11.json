@@ -1,0 +1,74 @@
+[
+  {
+    "id": "P1",
+    "claim": "Partial dispatch changes ordered quantity",
+    "observed": false,
+    "basis": "A reserved/shipone/dispatched",
+    "verification": "Lake ordered 12, delivered 8, billed 0",
+    "alternative": "Open remaining or booked order",
+    "limit": "No inference on quantity edits or cancellations",
+    "scope": "15 workshop Pine and Lake",
+    "evaluation": "[local evidence]",
+    "test": "phase11/score.py"
+  },
+  {
+    "id": "P2",
+    "claim": "Draft counts in billed quantity",
+    "observed": true,
+    "basis": "A dispatched/draft",
+    "verification": "Lake 12 billed at draft, still 12 posted",
+    "alternative": "Posting only",
+    "limit": "No revenue recognition claim",
+    "scope": "15 workshop Pine and Lake",
+    "evaluation": "[local evidence]",
+    "test": "phase11/score.py"
+  },
+  {
+    "id": "P3",
+    "claim": "Equal payments require one registration",
+    "observed": false,
+    "basis": "0 two distinct keys and postings",
+    "verification": "Lake checks two different amounts only",
+    "alternative": "Deduplication by amount",
+    "limit": "Discovery counterexample only for equality",
+    "scope": "15 workshop Pine and Lake",
+    "evaluation": "[local evidence]",
+    "test": "phase11/score.py"
+  },
+  {
+    "id": "P4",
+    "claim": "Removing first match preserves the second and both payments",
+    "observed": true,
+    "basis": "C 1932 opposite selection",
+    "verification": "Lake deletes 1, retains 2, both payments persist, 275 outstanding",
+    "alternative": "Rebuild all links or asymmetric treatment",
+    "limit": "Analogical transfer until Lake observed",
+    "scope": "15 workshop Pine and Lake",
+    "evaluation": "[local evidence]",
+    "test": "phase11/score.py"
+  },
+  {
+    "id": "P5",
+    "claim": "Reapplication reuses removed match key",
+    "observed": false,
+    "basis": "C 1934 insert",
+    "verification": "Lake new 3, not 1",
+    "alternative": "Restore link in place",
+    "limit": "No general key-generation rule",
+    "scope": "15 workshop Pine and Lake",
+    "evaluation": "[local evidence]",
+    "test": "phase11/score.py"
+  },
+  {
+    "id": "P6",
+    "claim": "Matching establishes bank clearance",
+    "observed": null,
+    "basis": "No independent bank observation in any window",
+    "verification": "Insufficient to establish clearance",
+    "alternative": "Registered and externally settled vs registered only",
+    "limit": "Evidence limit, no empirical label",
+    "scope": "15 workshop Pine and Lake",
+    "evaluation": "[local evidence]",
+    "test": "phase11/score.py"
+  }
+]

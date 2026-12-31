@@ -1,0 +1,15 @@
+login;;wait 1200;;verify;;click button[title="Home Menu"];;text Purchase;;button New;;choose #partner_id_0|Larch Components;;text Add a product;;choose td[name=product_id] input|Birch Panel;;fill td[name=product_qty] input|12;;fill td[name=price_unit] input|12;;text Add a product;;choose td[name=product_id] input|Folding Bracket;;fill td[name=product_qty] input|12;;fill td[name=price_unit] input|6;;text Add a product;;choose td[name=product_id] input|Rubber Foot;;fill td[name=product_qty] input|48;;fill td[name=price_unit] input|0.5;;click .o_form_button_save;;wait 500;;mark rfq
+button Confirm Order;;wait 850;;mark order
+button Receive Products;;wait 600;;mark receipt_before
+button Validate;;wait 850;;mark receipt
+click .breadcrumb-item:has-text("P00001");;button Create Bill;;wait 850;;fill input[id^=invoice_date_]|12/30/2026;;key Tab;;button Confirm;;wait 850;;mark bill
+click button[title="Home Menu"];;text Manufacturing;;button New;;choose #product_id_0|Boxed Stand;;fill #product_qty_0|10;;key Tab;;wait 400;;button Confirm;;wait 800;;mark mo
+button Produce All;;wait 850;;mark produced
+click button[title="Home Menu"];;text Sales;;button New;;choose #partner_id_0|North Quay Office;;text Add a product;;choose td[name=product_template_id] input|Boxed Stand;;fill td[name=product_uom_qty] input|10;;fill td[name=price_unit] input|48;;click .o_form_button_save;;wait 500;;mark quote
+button Confirm;;wait 850;;mark sale
+text Delivery;;wait 500;;mark reserved
+button Validate;;wait 850;;mark dispatched
+click .breadcrumb-item:has-text("S00001");;button Create Invoice;;wait 450;;click button[name=create_invoices];;wait 800;;mark draft
+button Confirm;;wait 850;;mark posted
+button Pay;;wait 450;;fill #amount_0|200;;key Tab;;wait 500;;mark allocation
+button Create Payment;;wait 950;;reload;;wait 1200;;mark final

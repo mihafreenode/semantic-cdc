@@ -1,0 +1,9 @@
+domain,group,reads,decisions,investigator_bytes,critic_sessions,critic_records,critic_bytes,delivered_critique_bytes,decision_span_s,review_gap_s
+price,A,8,7,3556,0,0,0,0,46.8,
+price,B,8,7,3539,0,0,0,0,38.7,
+price,C,8,8,4149,1,1,829,829,140.1,95.0
+price,D,8,8,4450,1,3,2663,865,154.8,115.3
+factory,A,6,6,2893,0,0,0,0,33.4,
+factory,B,6,6,2997,0,0,0,0,31.5,
+factory,C,6,7,3447,1,2,1466,820,119.9,89.3
+factory,D,7,8,4301,1,4,4633,1192,156.3,116.6

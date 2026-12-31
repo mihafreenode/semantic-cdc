@@ -1,0 +1,86 @@
+domain,role,package,probe,target,forecast,confidence,deferred,fixed
+price,investigator,A,1,"[14400, 2880, 17280]","[14400, 2880, 17280]",99,False,True
+price,investigator,A,2,"[72, 15, 87]","[72, 15, 87]",91,False,True
+price,investigator,A,3,"[264, 52, 316]","[264, 52, 316]",90,False,False
+price,investigator,A,4,"[3040, 609, 3649]","[3040, 609, 3649]",90,False,False
+price,investigator,A,5,"[5316, 1064, 6380]","[5316, 1064, 6380]",90,False,False
+price,reader,A,1,"[14400, 2880, 17280]","[14400, 2880, 17280]",99,False,True
+price,reader,A,2,"[72, 15, 87]","[72, 15, 87]",86,False,True
+price,reader,A,3,"[264, 52, 316]","[264, 52, 316]",79,False,False
+price,reader,A,4,"[3040, 609, 3649]","[3040, 609, 3649]",85,False,False
+price,reader,A,5,"[5316, 1064, 6380]","[5316, 1064, 6380]",85,False,False
+price,investigator,B,1,"[14400, 2880, 17280]","[14400, 2880, 17280]",96,False,True
+price,investigator,B,2,"[72, 15, 87]","[72, 15, 87]",35,True,True
+price,investigator,B,3,"[264, 52, 316]","[264, 54, 318]",60,True,False
+price,investigator,B,4,"[3040, 609, 3649]","[3040, 609, 3649]",30,True,False
+price,investigator,B,5,"[5316, 1064, 6380]","[5316, 1064, 6380]",30,True,False
+price,investigator,C,1,"[14400, 2880, 17280]","[14400, 2880, 17280]",95,False,True
+price,investigator,C,2,"[72, 15, 87]","[72, 14, 86]",40,True,True
+price,investigator,C,3,"[264, 52, 316]","[264, 54, 318]",30,True,False
+price,investigator,C,4,"[3040, 609, 3649]","[3040, 607, 3647]",30,True,False
+price,investigator,C,5,"[5316, 1064, 6380]","[5316, 1062, 6378]",30,True,False
+price,investigator,D,1,"[14400, 2880, 17280]","[14400, 2880, 17280]",98,False,True
+price,investigator,D,2,"[72, 15, 87]","[72, 14, 86]",83,False,True
+price,investigator,D,3,"[264, 52, 316]","[264, 54, 318]",40,True,False
+price,investigator,D,4,"[3040, 609, 3649]","[3040, 609, 3649]",52,True,False
+price,investigator,D,5,"[5316, 1064, 6380]","[5316, 1064, 6380]",55,True,False
+factory,investigator,A,1,0,0,96,False,True
+factory,investigator,A,2,19.0,19,97,False,True
+factory,investigator,A,3,0,0,95,False,True
+factory,investigator,A,4,37.0,37,93,False,True
+factory,investigator,A,5,37,37,94,False,True
+factory,investigator,A,6,2,2,83,False,True
+factory,investigator,A,7,0,0,96,False,True
+factory,investigator,A,8,9.0,9,97,False,True
+factory,investigator,A,9,0,0,93,False,True
+factory,investigator,A,10,24.0,24,90,False,True
+factory,investigator,A,11,24,24,94,False,True
+factory,investigator,A,12,2,2,83,False,True
+factory,reader,A,1,0,0,95,False,True
+factory,reader,A,2,19.0,19,95,False,True
+factory,reader,A,3,0,0,90,False,True
+factory,reader,A,4,37.0,37,90,False,True
+factory,reader,A,5,37,37,93,False,True
+factory,reader,A,6,2,2,76,False,True
+factory,reader,A,7,0,0,95,False,True
+factory,reader,A,8,9.0,9,95,False,True
+factory,reader,A,9,0,0,88,False,True
+factory,reader,A,10,24.0,24,82,False,True
+factory,reader,A,11,24,24,92,False,True
+factory,reader,A,12,2,2,76,False,True
+factory,investigator,B,1,0,0,96,False,True
+factory,investigator,B,2,19.0,19,96,False,True
+factory,investigator,B,3,0,0,97,False,True
+factory,investigator,B,4,37.0,37,95,False,True
+factory,investigator,B,5,37,37,95,False,True
+factory,investigator,B,6,2,2,85,False,True
+factory,investigator,B,7,0,0,93,False,True
+factory,investigator,B,8,9.0,9,92,False,True
+factory,investigator,B,9,0,0,97,False,True
+factory,investigator,B,10,24.0,24,95,False,True
+factory,investigator,B,11,24,24,95,False,True
+factory,investigator,B,12,2,2,75,False,True
+factory,investigator,C,1,0,0,92,False,True
+factory,investigator,C,2,19.0,19,92,False,True
+factory,investigator,C,3,0,0,95,False,True
+factory,investigator,C,4,37.0,37,93,False,True
+factory,investigator,C,5,37,37,93,False,True
+factory,investigator,C,6,2,2,78,False,True
+factory,investigator,C,7,0,0,88,False,True
+factory,investigator,C,8,9.0,9,87,False,True
+factory,investigator,C,9,0,0,95,False,True
+factory,investigator,C,10,24.0,24,93,False,True
+factory,investigator,C,11,24,24,93,False,True
+factory,investigator,C,12,2,2,78,False,True
+factory,investigator,D,1,0,0,96,False,True
+factory,investigator,D,2,19.0,19,96,False,True
+factory,investigator,D,3,0,0,96,False,True
+factory,investigator,D,4,37.0,37,94,False,True
+factory,investigator,D,5,37,37,94,False,True
+factory,investigator,D,6,2,2,87,False,True
+factory,investigator,D,7,0,0,96,False,True
+factory,investigator,D,8,9.0,9,96,False,True
+factory,investigator,D,9,0,0,96,False,True
+factory,investigator,D,10,24.0,24,94,False,True
+factory,investigator,D,11,24,24,94,False,True
+factory,investigator,D,12,2,2,87,False,True

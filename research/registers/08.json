@@ -1,0 +1,249 @@
+[
+  {
+    "id": "P1",
+    "proposition": "Entering a partial quantity precedes physical completion. Completing q with a backorder posts q output.",
+    "dependencies": []
+  },
+  {
+    "id": "P2",
+    "proposition": "Confirmed raw usage follows completed details through the parent production move, even above demand.",
+    "dependencies": [
+      "P1",
+      "I1"
+    ]
+  },
+  {
+    "id": "P3",
+    "proposition": "The remainder has another production ID, shared group, next sequence and unadjusted recipe demand.",
+    "dependencies": [
+      "P1"
+    ]
+  },
+  {
+    "id": "P4",
+    "proposition": "Reservation of the remainder does not consume stock. Completion clears the reservation and consumes once.",
+    "dependencies": [
+      "P2",
+      "P3"
+    ]
+  },
+  {
+    "id": "I1",
+    "proposition": "Join a typed detail key to its parent via move_id. Sum completed signed details once per run and unit.",
+    "dependencies": []
+  },
+  {
+    "id": "I2",
+    "proposition": "Split outbound custody occurs per completed transfer, linked by backorder and sale line.",
+    "dependencies": [
+      "I1"
+    ]
+  },
+  {
+    "id": "I3",
+    "proposition": "A split supplier receipt has distinct completed pickings and movements on a shared purchase line.",
+    "dependencies": [
+      "I1"
+    ]
+  },
+  {
+    "id": "A1",
+    "proposition": "Separate registrations produce two postings and two reconciliation edges to one invoice debit.",
+    "dependencies": []
+  },
+  {
+    "id": "A2",
+    "proposition": "Gross less surviving allocation amounts gives the invoice residual. Exact coverage produces paid here.",
+    "dependencies": [
+      "A1"
+    ]
+  },
+  {
+    "id": "A3",
+    "proposition": "Paid and reconciled can coexist with unmatched payments and open interim account items.",
+    "dependencies": [
+      "A1",
+      "A2"
+    ]
+  },
+  {
+    "id": "A4",
+    "proposition": "Removing one allocation retains the other. Reapplication creates a new edge and group without replacing either payment.",
+    "dependencies": [
+      "A1",
+      "A2"
+    ]
+  },
+  {
+    "id": "R1",
+    "proposition": "A quantity-updating linked return decreases delivered units and increases stock without an automatic credit.",
+    "dependencies": [
+      "I2",
+      "A2"
+    ]
+  },
+  {
+    "id": "C1",
+    "proposition": "Rebuild the active reconciliation set at commit boundaries using prior keyed state for deletes.",
+    "dependencies": [
+      "A4"
+    ]
+  },
+  {
+    "id": "U1",
+    "proposition": "Multiple executed details on a single parent aggregate by signed quantity without double counting.",
+    "dependencies": [
+      "I1"
+    ]
+  },
+  {
+    "id": "U2",
+    "proposition": "Actual bank clearance has occurred.",
+    "dependencies": [
+      "A3"
+    ]
+  },
+  {
+    "id": "U3",
+    "proposition": "Every commit can be assigned uniquely to one initiating UI request.",
+    "dependencies": [
+      "C1"
+    ]
+  },
+  {
+    "id": "B1",
+    "proposition": "One receipt per committed completed supplier transfer. Order links persist on movement parents.",
+    "dependencies": [
+      "I1",
+      "I3"
+    ]
+  },
+  {
+    "id": "B2",
+    "proposition": "A posted supplier bill recognizes a payable. It has a distinct lifecycle from the receipt.",
+    "dependencies": []
+  },
+  {
+    "id": "B3",
+    "proposition": "An invoice enters posted once. Later allocation updates are not new invoices.",
+    "dependencies": []
+  },
+  {
+    "id": "B4",
+    "proposition": "A posted customer credit has an independent outstanding credit magnitude linked to the paid invoice.",
+    "dependencies": [
+      "R1",
+      "B3"
+    ]
+  },
+  {
+    "id": "B5",
+    "proposition": "Signed executed detail quantities reconcile to the net warehouse stock change per commit.",
+    "dependencies": [
+      "I1",
+      "U1"
+    ]
+  },
+  {
+    "id": "B6",
+    "proposition": "Two receipt details of one untracked product may be retained under one movement after validation.",
+    "dependencies": [
+      "U1"
+    ]
+  },
+  {
+    "id": "B7",
+    "proposition": "The adapter accepts only the pinned baseline, known projection and continuous declared predecessor chain.",
+    "dependencies": []
+  },
+  {
+    "id": "U4",
+    "proposition": "ERP activity alone establishes that the correct goods were ordered.",
+    "dependencies": []
+  },
+  {
+    "id": "U5",
+    "proposition": "Credit issuance establishes refund disbursement.",
+    "dependencies": [
+      "B4"
+    ]
+  },
+  {
+    "id": "T1",
+    "proposition": "The posted journal header identifies the incoming payment and company via reciprocal posting links.",
+    "dependencies": [
+      "A1"
+    ]
+  },
+  {
+    "id": "T2",
+    "proposition": "A return header alone gives the physical destination.",
+    "dependencies": [
+      "R1"
+    ]
+  },
+  {
+    "id": "T3",
+    "proposition": "Company currency determines all sales document currencies.",
+    "dependencies": []
+  },
+  {
+    "id": "T4",
+    "proposition": "Every published delete includes a scalar id.",
+    "dependencies": [
+      "C1"
+    ]
+  },
+  {
+    "id": "V15D",
+    "proposition": "Sum qty_done per distinct completed detail, cross-check both parent totals at completion and stock.",
+    "dependencies": [
+      "I1",
+      "P2"
+    ],
+    "counterexample": "Positive entered quantities before completion. Distinct equal values can identify separate details."
+  },
+  {
+    "id": "V15J",
+    "proposition": "Use blank display type and nonexcluded commercial rows, tax references and excluded terms on enrolled accounts 6 and 14.",
+    "dependencies": [
+      "B2",
+      "B3"
+    ],
+    "counterexample": "17 display classes reject the bill."
+  },
+  {
+    "id": "V15P",
+    "proposition": "Use payment_id and outstanding receipt role 37. Retain active endpoints until deletion.",
+    "dependencies": [
+      "A1",
+      "A4",
+      "C1"
+    ],
+    "counterexample": "Full residual coverage alone cannot identify the removed edge."
+  },
+  {
+    "id": "V15E",
+    "proposition": "Enrollment binds EUR 1 and single units only in the isolated period.",
+    "dependencies": [
+      "B7"
+    ],
+    "counterexample": "Identical streams can have different effective conversion factors."
+  },
+  {
+    "id": "V15G",
+    "proposition": "A snapshot WAL position must match the pinned slot position for strict enrollment.",
+    "dependencies": [
+      "B7"
+    ],
+    "counterexample": "A stopped app does not force equality."
+  },
+  {
+    "id": "V15I",
+    "proposition": "An amount locator alone guarantees assignment to the intended payment.",
+    "dependencies": [
+      "A4"
+    ],
+    "counterexample": "Expected 528, UI and reopened amount 213."
+  }
+]

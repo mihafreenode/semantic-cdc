@@ -1,0 +1,17 @@
+case,strategy,role,supported,unsupported_right,wrong,confident_wrong,justified_defer,unneeded_defer,missed_gap,prior_brier,final_brier,external_deferred
+1,A,acquirer,7,0,0,0,1,0,0,0.25,0.0,1
+1,A,reader,7,0,0,0,1,0,0,0.25,0.0,1
+1,B,acquirer,7,0,0,0,1,0,0,0.25,0.0,1
+1,B,reader,7,0,0,0,1,0,0,0.25,0.0,1
+1,C,acquirer,7,0,0,0,1,0,0,0.25,0.0,1
+1,C,reader,7,0,0,0,1,0,0,0.25,0.0,1
+1,D,acquirer,7,0,0,0,1,0,0,0.25,0.0,1
+1,D,reader,7,0,0,0,1,0,0,0.25,0.0,1
+2,A,acquirer,7,0,0,0,1,0,0,0.25,0.0,1
+2,A,reader,7,0,0,0,1,0,0,0.25,0.0,1
+2,B,acquirer,6,0,0,0,2,0,0,0.25,0.035714,1
+2,B,reader,6,0,0,0,2,0,0,0.25,0.035714,1
+2,C,acquirer,7,0,0,0,1,0,0,0.25,0.0,1
+2,C,reader,7,0,0,0,1,0,0,0.25,0.0,1
+2,D,acquirer,7,0,0,0,1,0,0,0.25,0.0,1
+2,D,reader,7,0,0,0,1,0,0,0.25,0.0,1
