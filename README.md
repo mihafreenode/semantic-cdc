@@ -5,21 +5,43 @@
 **Databases record changes. Applications give them meaning.**  
 How much of that meaning can we recover automatically?
 
-Twice we bought parts, made laptop stands and invoiced a customer. Twice the invoice showed **€376 due**. On the second run, we forgot to buy the brackets.
+Your ERP shows a paid invoice. Can you tell whether someone removed a payment yesterday and put it back a minute later?
 
-The integration faithfully reported the wrong purchase. Our fictional workshop ended up with **−10 brackets and −40 rubber feet**. [The very first pilot failed.](research/reports/01.md)
+We use **change data capture (CDC)** to reconstruct business events that an existing application may leave out of its API. We’re testing how much of that work AI agents can do, and which rules carry over between releases.
 
-[Five-minute demo](#try-it-in-five-minutes) · [Live lab](docs/lab.md) · [Research notebooks](research/index.md)
+Our [first pilot](research/reports/01.md) started with a fictional manufacturer of laptop stands. Two runs ended with **€376 due**. On the second run, we forgot to buy the brackets. The integration faithfully reported the wrong purchase. The workshop finished with **−10 brackets and −40 rubber feet**.
+
+[Five-minute demo](#try-it-in-five-minutes) · [Live lab](docs/lab.md) · [Research notebooks](research/index.md) · [Try another system](docs/agent-guide.md)
+
+## What worked?
+
+<!-- begin:highlights -->
+| Question | What the experiments showed |
+|---|---|
+| Can the same event contract span releases? | [Four fresh installations](docs/validation.md) reproduced the workshop on Odoo **13, 15, 17 and 18**. Each needed its own mapping. We haven’t tested an in-place migration. |
+| How much did the agents recover? | On [two unseen Odoo 17 journeys](research/reports/06.md), both a fresh investigator and a maintenance agent recovered **80/80 expected events** with **0 mismatches in 664 fields** each. Preparing the lab took substantial engineering. |
+| Do the checks catch silent errors? | In a [retrospective test](research/reports/08.md), stronger checks raised detection from **5 to 7 of 8** planted faults. Independent reconstruction caught the swapped products. |
+
+**Can formal methods save experiments?** With a supplied pricing model, agents searched 128 possible policies. In [two companies](research/reports/13.md), one carefully chosen quotation per company answered all seven observable questions. It cost **3 experimental units per company** against **9** for the standard battery. These units measure evidence acquisition, not money.
+
+**What still goes wrong?** In a [later trial](research/reports/16.md), every final pricing rule fit every quote its author had seen. Each missed at least one of five new quotes. A clean replay is a reason to try a fresh case.
+<!-- end:highlights -->
+
+## How it works
+
+![During investigation, agents compare explanations against observations and test a mapping. During replay, a deterministic adapter applies that mapping to committed changes and emits events.](assets/discovery.svg)
+
+**Semantic modeling starts with a question.** Does this field mean ordered, received or consumed? Agents look at the schema, documentation and workflows, then [order 20, receive 12 and consume 8](research/reports/03.md) to see which interpretation holds. The [black-box studies](docs/method.md) excluded application source code and implementation history.
+
+**During replay**, the adapter applies explicit rules. Each committed transaction produces one JSONL record, sometimes with no business events. **No AI call is needed per transaction.** In [event sourcing](docs/architecture.md), the application records events as its history. Here we infer them from the records it kept.
 
 ## From rows to a receipt
 
-When an application’s API leaves out a fact another system needs, can you recover it from the database? We use PostgreSQL change data capture (CDC) to observe committed changes during real Odoo workflows. Semantic modeling is the step where we decide which rows describe the same thing.
+A supplier delivers ten rubber feet. The database records one movement of ten and two detail rows of four and six. How many feet arrived?
 
 ![Two details of four and six rubber feet reconcile with one movement of ten. The resulting events are one receipt and a stock increase of ten.](assets/receipt.svg)
 
-One movement records ten feet. Its two details record four and six. Add all three rows and you’d count twenty feet even though only ten arrived. Our [rules](integration/semantics.py) count the details once, check the movement and reconcile the stock change. Only **StockChanged** updates the inventory projection.
-
-AI agents propose explanations and design tests. A deterministic adapter turns verified changes into business events. We use formal methods to ask which explanations still fit and what observation could prove them wrong.
+Adding all three rows gives twenty. The [receipt rules](integration/semantics.py) count the details once and check their sum against the movement. Consumers see **GoodsReceived** and **StockChanged**. Only the latter updates inventory.
 
 ## Things we thought we knew
 
@@ -35,6 +57,18 @@ AI agents propose explanations and design tests. A deterministic adapter turns v
 <!-- end:examples -->
 
 [More counterexamples](research/counterexamples.md) · [How we test a claim](docs/method.md)
+
+## Is this specific to Odoo or PostgreSQL?
+
+**The working lab uses both.** We chose the free, open-source Odoo Community edition for its historical releases and connected purchasing, manufacturing and accounting workflows. PostgreSQL logical decoding lets us observe committed changes without modifying Odoo.
+
+| What you can take with you | What you’ll need to establish again |
+|---|---|
+| A way to [test competing explanations](research/phase13-catalogue.md) | Your application’s rules, identities, units and document states |
+| [Intent checks](research/phase9-business-intent.md) and [model replay](research/phase16-guidance.md) | Independent evidence of what should happen and what actually happened |
+| The [transaction and event design](contracts/CONTRACT.md) | How your database provides a consistent starting point, commit order and gap detection |
+
+The Playwright workflows and mappings depend on Odoo. The capture code depends on PostgreSQL. **Other products and databases are untested.** Even another Odoo installation needs its configuration checked.
 
 ## Choose a starting point
 
@@ -73,15 +107,13 @@ python -B tools/check.py
 
 [Repeat the finite analyses](docs/research.md), change a rounding rule, or try to make a reversal point to the wrong payment. The suite also checks all four historical receipt projections.
 
-## Which experiment is worth paying for?
+### Try the method on your own application
 
-<!-- begin:highlights -->
-In [one pricing study](research/reports/13.md), agents enumerated 128 possible policies. A carefully chosen quote settled all seven observable questions in each company for **3 experimental units**, versus 9 for the standard battery. Reading a quote cost one unit and creating one cost three. Both approaches reached the same coverage. The investigators had been given the model family.
+Pick one question your API struggles to answer. For example, can you tell which of two identical payments was removed?
 
-[Later](research/reports/16.md), every final rule fit every quote its author had seen. The teams still missed **one to three of five** new quotes. Independent investigators were more useful on the factory floor. One had observed 55 feet recorded but only 54 reserved. Pooling that evidence ruled out the other’s prediction of 55 reserved without another experiment.
-<!-- end:highlights -->
+> Read the [agent guide](docs/agent-guide.md). Propose two explanations that fit what we know, then design the cheapest observation that would distinguish them. Tell me what would still be uncertain. Start with a plan only.
 
-Small, scoped experiments. The results describe these cases and budgets. They cannot establish a general ranking of AI strategies.
+The guide includes a worked example and prompts for planning a trial, challenging a mapping and testing an upgrade.
 
 ## What runs today
 

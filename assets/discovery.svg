@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="336" viewBox="0 0 960 336" role="img" aria-labelledby="title desc">
+<title id="title">Discover a rule, then replay it</title>
+<desc id="desc">Test rules observations and test a rule. The deterministic adapter uses that rule to turn committed changes into events.</desc>
+<defs>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#c6dce5"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6 3.5 0 7" fill="none" stroke="#254364" stroke-width="1.3"/></marker>
+</defs>
+<rect width="960" height="336" fill="#fffbf2"/>
+<rect width="960" height="336" fill="url(#grid)"/>
+<g fill="none" stroke="#254364" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M27 67L296 64 299 140 24 141Z M25 241L298 238 297 310 26 313Z" fill="#e1eff8"/>
+<path d="M347 66L609 63 612 138 345 141Z M346 239L610 242 612 312 345 310Z" fill="#fbe7d4"/>
+<path d="M662 65L932 67 934 140 661 139Z M662 241L935 239 932 313 664 310Z" fill="#e1efe8"/>
+<path d="M307 101L336 99 M620 99L652 101 M307 276L336 274 M621 274L652 276 M802 148Q803 181 766 181L511 181Q479 181 479 227" marker-end="url(#arrow)"/>
+<path d="M28 52Q105 48 262 51M29 225L282 223" stroke="#d8744d" stroke-width="4"/>
+</g>
+<g font-family="DejaVu Sans,sans-serif" fill="#193853" font-size="30" font-weight="bold">
+<text x="26" y="40">AI investigation</text><text x="26" y="213">Event replay</text>
+<g text-anchor="middle" font-size="28">
+<text x="161" y="112">Observations</text><text x="478" y="112">Test rules</text><text x="798" y="112">Tested rule</text>
+<text x="161" y="284">Commits</text><text x="478" y="284">Adapter</text><text x="798" y="284">Events</text>
+</g></g></svg>
