@@ -7,6 +7,7 @@ def run(*args,output=False):
     return subprocess.run([sys.executable,'-E','-s','-B',*args],cwd=root,check=True,stdout=subprocess.PIPE if output else None).stdout
 if not __debug__:raise SystemExit('enable assertions')
 run('tools/render.py','--check')
+run('tools/check_readme.py')
 run('verification/check.py',*sys.argv[1:])
 assert json.loads(run('contracts/generate.py',output=True))==json.loads((root/'contracts/workshop-v1.schema.json').read_text())
 for name in ['design6','design10','masked','contrast']:

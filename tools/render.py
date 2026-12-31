@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Only marked README blocks and derived indexes are generated."""
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -31,11 +32,22 @@ status = cat["status"]+"\n\n| Odoo | Order | Journey | Earlier study |\n|---|---
 for r in cat["versions"]:
     status += "\n| "+" | ".join(r)+" |"
 readme = (root/"README.md").read_text(encoding="utf8")
-for k, chunk in [("examples", table(chosen,"research/")), ("highlights",cat["highlights"]), ("status",status)]:
-    first, last = f"<!-- begin:{k} -->", f"<!-- end:{k} -->"
-    if readme.count(first)!=1 or readme.count(last)!=1 or readme.index(first)>=readme.index(last):
-        raise ValueError(k)
-    readme = readme.split(first)[0]+first+"\n"+chunk+"\n"+last+readme.split(last)[1]
+blocks = {
+    "highlights": cat["highlights"],
+    "examples": table(chosen, "research/"),
+    "status": status,
+}
+marker = re.compile(r"<!-- (begin|end):[^>]*-->")
+expected = [f"<!-- {edge}:{name} -->" for name in blocks for edge in ("begin", "end")]
+if [m.group() for m in marker.finditer(readme)] != expected:
+    raise ValueError("Check README marker order and pairing before regenerating")
+for name, chunk in blocks.items():
+    first, last = f"<!-- begin:{name} -->", f"<!-- end:{name} -->"
+    before, _, rest = readme.partition(first)
+    old, _, after = rest.partition(last)
+    if marker.search(chunk) or re.search(r"^#{1,6} ", old + "\n" + chunk, re.MULTILINE):
+        raise ValueError(f"Unexpected marker or section heading inside {name}")
+    readme = before + first + "\n" + chunk + "\n" + last + after
 for name,value in {"README.md":readme,"research/index.md":index,
                    "research/counterexamples.md":"# Counterexamples\n\n"+table(range(len(cat["examples"])),"")+"\n"}.items():
     path=root/name

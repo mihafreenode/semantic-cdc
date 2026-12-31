@@ -11,17 +11,17 @@ We use **change data capture (CDC)** to reconstruct business events that an exis
 
 Our [first pilot](research/reports/01.md) started with a fictional manufacturer of laptop stands. Two runs ended with **€376 due**. On the second run, we forgot to buy the brackets. The integration faithfully reported the wrong purchase. The workshop finished with **−10 brackets and −40 rubber feet**.
 
-[Five-minute demo](#try-it-in-five-minutes) · [Live lab](docs/lab.md) · [Research notebooks](research/index.md) · [Try another system](docs/agent-guide.md)
+[Five-minute demo](#try-it-in-five-minutes) · [Follow an order](#follow-an-order-through-the-workshop) · [Live lab](docs/lab.md) · [Research notebooks](research/index.md) · [Try another system](docs/agent-guide.md)
 
 ## What worked?
 
-<!-- begin:highlights -->
 | Question | What the experiments showed |
 |---|---|
 | Can the same event contract span releases? | [Four fresh installations](docs/validation.md) reproduced the workshop on Odoo **13, 15, 17 and 18**. Each needed its own mapping. We haven’t tested an in-place migration. |
 | How much did the agents recover? | On [two unseen Odoo 17 journeys](research/reports/06.md), both a fresh investigator and a maintenance agent recovered **80/80 expected events** with **0 mismatches in 664 fields** each. Preparing the lab took substantial engineering. |
 | Do the checks catch silent errors? | In a [retrospective test](research/reports/08.md), stronger checks raised detection from **5 to 7 of 8** planted faults. Independent reconstruction caught the swapped products. |
 
+<!-- begin:highlights -->
 **Can formal methods save experiments?** With a supplied pricing model, agents searched 128 possible policies. In [two companies](research/reports/13.md), one carefully chosen quotation per company answered all seven observable questions. It cost **3 experimental units per company** against **9** for the standard battery. These units measure evidence acquisition, not money.
 
 **What still goes wrong?** In a [later trial](research/reports/16.md), every final pricing rule fit every quote its author had seen. Each missed at least one of five new quotes. A clean replay is a reason to try a fresh case.
@@ -42,6 +42,23 @@ A supplier delivers ten rubber feet. The database records one movement of ten an
 ![Two details of four and six rubber feet reconcile with one movement of ten. The resulting events are one receipt and a stock increase of ten.](assets/receipt.svg)
 
 Adding all three rows gives twenty. The [receipt rules](integration/semantics.py) count the details once and check their sum against the movement. Consumers see **GoodsReceived** and **StockChanged**. Only the latter updates inventory.
+
+## Follow an order through the workshop
+
+All four live journeys follow the same business process. In the Odoo 15 run, the customer pays twice in equal amounts. Can the integration tell **which payment** we unlinked and restored?
+
+[![Odoo 15 workshop. Receive 12 brackets and then 8. Build 15 stands using 62 rubber feet. Ship 11 and then 4. Invoice €864, remove and restore the second €432 allocation, take back two stands and issue a separate credit.](assets/journey.svg)](docs/workshop.md)
+
+[Compare the four journeys](docs/workshop.md) · [See the checks](lab/audit.py) · [Run the workshop](#run-a-real-erp-experiment)
+
+In Odoo 13 the workshop records both production entries before a single stock posting. The other three runs post stock in two batches. Here’s what to look for in each run’s `events.jsonl`.
+
+| Odoo | Stands shipped | Invoice | Allocation corrected | Stands returned | Events |
+|---|---:|---:|---|---:|---:|
+| 18 | 4 + 3 | €336 | First | 1 | 40 |
+| 17 | 8 + 4 | €612 | First | 3 | 40 |
+| 15 | 11 + 4 | €864 | Second | 2 | 40 |
+| 13 | 7 + 5 | €648 | First | 2 | 34 |
 
 ## Things we thought we knew
 
